@@ -37,7 +37,8 @@ In particular, we have seen some missing functions on older versions of the Matr
 
 **LCConnect**
 ![LCC Module Screenshot]
-The LCConnect module is used to set the essential connection parameters. For a feedback microscopy experiment you must have exactly one instance of this module in your pipeline. Typically you would put it at the beginning of the pipeline.(https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ConnectModule.png)
+The LCConnect module is used to set the essential connection parameters. For a feedback microscopy experiment you must have exactly one instance of this module in your pipeline. Typically you would put it at the beginning of the pipeline.
+![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ConnectModule.png)
 
 Options:
 _IP Adress:_ Specify the IP address of the computer running Matrix Screener/CAM Server. If you're runnning CellProfiler on the same machine as Matrix Screener you can specify the loopback device ('127.0.0.1').
