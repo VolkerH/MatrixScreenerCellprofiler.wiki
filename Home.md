@@ -75,8 +75,10 @@ In many cases, these two options are all that is needed. If you check _Advanced 
 
 ![LCC imageObject screenshot with advanced options](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/Image_object_module_advanced.png)
 
+
 _send StopWaitingForCAM command:_ There are three options, you can (a) send, (b) not send the "stopwait" command or (c) send it after all images have been analysed (postrun).
 The Leica software provides a special job called "WaitForCAM" that can be added to a job pattern. This is useful to synchronize the acquisition of the prescan with the image analysis, that is we can use it to make sure that the low-resolution scans don't run at a speed that CellProfiler can't keep up with. Typically you would choose the option to send the stopwait command so that the CAM scan can start if the object set is not empty or the prescan continues otherwise. However, if you have several LCCimageObject modules in the same pipeline you probably want to send the stopwait command only in the last LCCimageObject module of the pipeline. The third option is to support a special use case where the images are processed offline. This use case will require additional documentation.
+
 _send startcamjob command:_ Sending the startcamjob command will trigger the execution of the jobs in the CAM list. The three different options correspond to the same use cased documented for the _send StopWaitingForCAM command_.   
 
 
