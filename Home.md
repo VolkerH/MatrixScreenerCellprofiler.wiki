@@ -2,7 +2,7 @@
 
 ## Overview: Creating an online feedback loop between image analysis and confocal microscopy
 
-The LCC modules for Cellprofiler enable you to create an online feedback loop between a Leica microscope running [HCS-A software](http://www.leica-microsystems.com/products/confocal-microscopes/details/product/leica-hcs-a-2/) (we will call this Matrix Screener and/or CAM server in the remainder of this document) and the batch image analysis package [CellProfiler](http://cellprofiler.org/). 
+The LCC modules for Cellprofiler enable you to create an online feedback loop between a Leica microscope running [HCS-A software](http://www.leica-microsystems.com/products/confocal-microscopes/details/product/leica-hcs-a-2/) (we will call this Matrix Screener and/or CAM server in the remainder of this document) and the batch image analysis package [CellProfiler](http://cellprofiler.org/).
 
 Creating such a feedback loop between microscope and image analysis can be useful if one wants to trigger complex and/or time-consuming confocal image acquisition protocols in response to detecting certain events (e.g. presence of certain phenotypes or cells of interest) in images captured with less complex acquisition patterns.
 
@@ -16,14 +16,19 @@ C.Tischer, V.Hilsenstein, K.Hanson, R.Pepperkok, _Adaptive Fluorescence Microsco
 
 * You will need a Leica microscope that is capable of running the Leica Matrix Screener software/CAM server. Of course, you will also have to have the Matrix Screener software with CAM server installed. There are many different hardware platforms and several versions and subversions of the Matrix Screener software. At the EMBL Advanced Light Microscopy Facility we have successfully used our modules on Leica SP5 and Leica SP8 confocal microscopes with motorized stages. However, be aware that your configuration may differ and things may not work. 
 In particular, we have seen some missing functions on older versions of the Matrix Screener software. Even if some functions are missing it is often possible to find a workaround.
-* A computer running CellProfiler version 2.0.11710. You can download this from the CellProfiler website for your platform under download/previous versions [direct link](http://cellprofiler.org/previousReleases.shtml). Note that the LCC currently are not compatible with the newer 2.1.xxxx versions of Cellprofiler. We have tested our modules on Windows and Mac OS X but they should also run on Linux.  
-
-
-
-
-  
+* A computer running CellProfiler version 2.0.11710. You can download this from the CellProfiler website for your platform under download/previous versions [direct link](http://cellprofiler.org/previousReleases.shtml). Note that the LCC currently are not compatible with the newer 2.1.xxxx versions of Cellprofiler. We have tested our modules on Windows and Mac OS X but they should also run on Linux. You can run CellProfiler on the same computer that is also running the Leica software but we prefer using a separate computer.
+* If you do run CellProfiler on a separate computer you need to make sure that it is on the same network as the computer running the Leica software and that there is a shared folder for storing the images that is accessible from both machines.
+* You need a basic familiarity with using CellProfiler for image analysis.  Don't worry - this is easy and you can find lots of good documentation and tutorial material on the CellProfiler website.
+* You should have a basic familiarity with Leica Matrix Screener, in particular you should know how to set up a scan pattern and how to set up some basic confocal scan jobs. We will provide some more details further down in this tutorial, but this can not be the replacement for the missing Matrix Screener manual.
 
 ### Download and Install
+
+* You can find the latest version of the LCC modules [on github in repository MatrixScreenerCellprofiler](https://github.com/VolkerH/MatrixScreenerCellprofiler). If you know how to use git you can clone the repository, otherwise look for the "Download ZIP" button (at the time of this writing it can be found on the right hand side of the page).
+* place all the .py files into a folder, e.g. named LCCModules
+* start CellProfiler 2.0.11710
+* in CellProfiler under "Preferences" find the setting "CellProfiler plugins directory" and point it to the folder with your LCC module .py files, e.g. "LCCModules" as in the example above.
+* quit CellProfiler and restart. When you add new modules to a pipeline you should see a new module group "MicroscopeAutomation" now.
+
 ### Module overview
 
 ## Step-By-Step Tutorial
