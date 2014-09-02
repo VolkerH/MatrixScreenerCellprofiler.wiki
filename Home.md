@@ -96,6 +96,22 @@ _which measurement ..._: Best to leave this at the default value. The other opti
 ## Step-By-Step Tutorial
 
 ### Overview
-### Starting Matrix Screener 
+* Starting Matrix Screener and launching auto-export
+* Setting up a spatial layout
+* Setting up AF, Prescan job, and Hires Pattern
+* Creating a focus map, setting drift compensation points
+* Figuring out the job numbers
+* Setting up your Cellprofiler pipeline
+* Putting it all together
+
+### Starting Matrix Screener and launching auto-export
 ### Setting up a spatial layout
-# 
+### Setting up AF, Prescan job, and Hires Pattern
+### Creating a focus map, setting drift compensation points
+### Figuring out the job numbers
+### Setting up your Cellprofiler pipeline
+### Putting it all together
+
+# Disclaimer
+
+# Acknowledgments
