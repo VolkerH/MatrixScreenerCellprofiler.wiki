@@ -6,9 +6,10 @@ The LCC modules for Cellprofiler enable you to create an online feedback loop be
 
 Creating such a feedback loop between microscope and image analysis can be useful if one wants to trigger complex and/or time-consuming confocal image acquisition protocols in response to detecting certain events (e.g. presence of certain phenotypes or cells of interest) in images captured with less complex acquisition patterns.
 
- 
+You can find an overview of this feedback loop concept with selected examples in the book chapter
+C.Tischer, V.Hilsenstein, K.Hanson, R.Pepperkok, _Adaptive Fluorescence Microscopy by Online Feedback Image Analysis_, in _Quantitative Imaging in Cell Biology_, Methods Cell Biol. 2014;123:489-503. doi: 10.1016/B978-0-12-420138-5.00026-4. 
+[Full text link - will only work if you or your institution has a subscription to Elsevier](http://www.sciencedirect.com/science/article/pii/B9780124201385000264)
 
-[Full Text - if your instituion has a subscription to Elsevier](http://www.sciencedirect.com/science/article/pii/B9780124201385000264)
 ## Getting Started
 
 ### Requirements
