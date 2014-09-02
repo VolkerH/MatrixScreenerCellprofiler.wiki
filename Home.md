@@ -36,13 +36,16 @@ In particular, we have seen some missing functions on older versions of the Matr
 ### Module overview
 
 **LCConnect**
-![LCC Module Screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ConnectModule.png)
-The LCConnect module is used to set the essential connection parameters, such as the IP address of the CAM server and the path to the shared network folder. For a feedback microscopy experiment you must have exactly one instance of this module in your pipeline. Typically you would put it at the beginning of the pipeline.
+![LCC Module Screenshot]
+The LCConnect module is used to set the essential connection parameters. For a feedback microscopy experiment you must have exactly one instance of this module in your pipeline. Typically you would put it at the beginning of the pipeline.(https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ConnectModule.png)
+
+Options:
+_IP Adress:_ Specify the IP address of the computer running Matrix Screener/CAM Server. If you're runnning CellProfiler on the same machine as Matrix Screener you can specify the loopback device ('127.0.0.1').
+_Path to images:_ Set the path of the Matrix Screener export folder here (this will often be a network share). Make sure that you specify the folder path under which this folder is accessible on the machine running CellProfiler.
 
 **LCCwaitForImage** 
-![LCCwaitForImage screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/WaitForImageModule.png)
-This module will await notifications from the Matrix Screener CAM server. When a new image with the the specified job number has been captured by the microscope, the module will try to read the image relative to the shared folder path in the the LCCconnect module. This module can only be present once in each pipeline.
-
+![LCCwaitForImage screenshot]
+This module will await notifications from the Matrix Screener CAM server. When a new image with the the specified job number has been captured by the microscope, the module will try to read the image relative to the shared folder path in the the LCCconnect module. This module can only be present once in each pipeline.(https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/WaitForImageModule.png)
 
 You have several options:
 
