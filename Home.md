@@ -45,7 +45,8 @@ _Path to images:_ Set the path of the Matrix Screener export folder here (this w
 
 **LCCwaitForImage** 
 ![LCCwaitForImage screenshot]
-This module will await notifications from the Matrix Screener CAM server. When a new image with the the specified job number has been captured by the microscope, the module will try to read the image relative to the shared folder path in the the LCCconnect module. This module can only be present once in each pipeline.(https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/WaitForImageModule.png)
+This module will await notifications from the Matrix Screener CAM server. When a new image with the the specified job number has been captured by the microscope, the module will try to read the image relative to the shared folder path in the the LCCconnect module. This module can only be present once in each pipeline.
+![waitForImage screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/WaitForImageModule.png)
 
 You have several options:
 
