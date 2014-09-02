@@ -82,6 +82,16 @@ The Leica software provides a special job called "WaitForCAM" that can be added 
 
 _send startcamjob command:_ Sending the startcamjob command will trigger the execution of the jobs in the CAM list. The three different options correspond to the same use cased documented for the _send StopWaitingForCAM command_.   
 
+_delete existing CAM list:_ Chose whether to send a command that will delete all entries from the CAM list before populating it with new entries. In most cases you will want to have this ticked to avoid re-imaging objects that have already been detected during a previous imaging cycle. However, if you use multiple LCCimageObject modules in a single pipeline you typically only want this ticked in the first LCCimageObject module of the pipeline.
+
+_maximum number of objects:_ The module can keep track of how many CAM jobs for a particular object set have been triggered in a specific well. You can limit this number here. A value of -1 indicates that there is no limit.
+
+_pixel offset_: you can specify a fixed pixel offset for both the X and Y coordinates. This is useful when invoking acquisition jobs that use a different objective. You can sometimes correct for small displacements between the objectives.
+
+_invert and swap options_: sometimes the stage coordinates are in opposite directions of the image coordinates, or the axes are swapped around. Here, you can both flip any of the axes or swap x,y coordinates to correct for this.
+
+_which measurement ..._: Best to leave this at the default value. The other options rely on additional modules which are not documented yet.
+
 
 ## Step-By-Step Tutorial
 
