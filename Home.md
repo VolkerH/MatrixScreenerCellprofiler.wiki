@@ -96,13 +96,13 @@ _which measurement ..._: Best to leave this at the default value. The other opti
 ## Step-By-Step Tutorial
 
 ### Overview
-* Starting Matrix Screener and launching auto-export
-* Setting up a spatial layout
-* Setting up AF, Prescan job, and Hires Pattern
-* Creating a focus map, setting drift compensation points
-* Figuring out the job numbers
-* Setting up your Cellprofiler pipeline
-* Putting it all together
+* [Starting Matrix Screener and launching auto-export]( https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#starting-matrix-screener-and-launching-auto-export)
+* [Setting up a spatial layout](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-a-spatial-layout)
+* [Setting up AF, Prescan job, and Hires Pattern](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-af-prescan-job-and-hires-pattern)
+* [Creating a focus map, setting drift compensation points](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#creating-a-focus-map-setting-drift-compensation-points)
+* [Figuring out the job numbers](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#figuring-out-the-job-numbers)
+* [Setting up your Cellprofiler pipeline](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-your-cellprofiler-pipeline)
+* [Putting it all together](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#putting-it-all-together)
 
 ### Starting Matrix Screener and launching auto-export
 ### Setting up a spatial layout
