@@ -32,10 +32,12 @@ In particular, we have seen some missing functions on older versions of the Matr
 
 ### Module overview
 
-1. LCConnect ![LCC Module Screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ConnectModule.png)
+**LCConnect **
+![LCC Module Screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ConnectModule.png)
 The LCConnect module is used to set the essential connection parameters, such as the IP address of the CAM server and the path to the shared network folder. For a feedback microscopy experiment you must have exactly one instance of this module in your pipeline. Typically you would put it at the beginning of the pipeline.
 
-2. LCCwaitForImage ![LCCwaitForImage screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/WaitForImageModule.png)
+**LCCwaitForImage** 
+![LCCwaitForImage screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/WaitForImageModule.png)
 This module will await notifications from the Matrix Screener CAM server. When a new image with the the specified job number has been captured by the microscope, the module will try to read the image relative to the shared folder path in the the LCCconnect module.
 You have several options:
 
@@ -52,7 +54,8 @@ _Output Image Name_: provide the name with which CellProfiler can identify the i
 _Read additional channel:_ you can tick this to get options for reading additional input channels.
 _Z-Stack handling:_ this gives you the option to create projections of Z-stacks on the fly. Only the projection image will be available downstream in the pipeline, the individual slices are not kept.
 
-3. LCCimageObject ![LCCimageObject screenshot average](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ImageObjectModule.png)
+**LCCimageObject** 
+![LCCimageObject screenshot average](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ImageObjectModule.png)
 and advanced
 ![LCC imageObject screenshot with advanced options](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/Image_object_module_advanced.png)
 
