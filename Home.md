@@ -31,6 +31,12 @@ In particular, we have seen some missing functions on older versions of the Matr
 
 ### Module overview
 
+1. LCConnect ![LCC Module Screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ConnectModule.png)
+2. LCCwaitForImage ![LCCwaitForImage screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/WaitForImageModule.png)
+3. LCCimageObject ![LCCimageObject screenshot average](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ImageObjectModule.png)
+and advanced
+![LCC imageObject screenshot with advanced options](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/Image_object_module_advanced.png)
+
 ## Step-By-Step Tutorial
 
 # Overview
