@@ -9,6 +9,7 @@ Creating such a feedback loop between microscope and image analysis can be usefu
 You can find an overview of this feedback loop concept with selected examples in the book chapter
 C.Tischer, V.Hilsenstein, K.Hanson, R.Pepperkok, _Adaptive Fluorescence Microscopy by Online Feedback Image Analysis_, in _Quantitative Imaging in Cell Biology_, Methods Cell Biol. 2014;123:489-503. doi: 10.1016/B978-0-12-420138-5.00026-4. 
 [Full text link - will only work if you or your institution has a subscription to Elsevier](http://www.sciencedirect.com/science/article/pii/B9780124201385000264)
+Note that the modules have undergone some minor changes since the book chapter was written, the naming is slightly different and the connection settings that were previously included in both modules have been moved to a third module.
 
 ## Getting Started
 
@@ -18,7 +19,7 @@ C.Tischer, V.Hilsenstein, K.Hanson, R.Pepperkok, _Adaptive Fluorescence Microsco
 In particular, we have seen some missing functions on older versions of the Matrix Screener software. Even if some functions are missing it is often possible to find a workaround.
 * A computer running CellProfiler version 2.0.11710. You can download this from the CellProfiler website for your platform under download/previous versions [direct link](http://cellprofiler.org/previousReleases.shtml). Note that the LCC currently are not compatible with the newer 2.1.xxxx versions of Cellprofiler. We have tested our modules on Windows and Mac OS X but they should also run on Linux. You can run CellProfiler on the same computer that is also running the Leica software but we prefer using a separate computer.
 * If you do run CellProfiler on a separate computer you need to make sure that it is on the same network as the computer running the Leica software and that there is a shared folder for storing the images that is accessible from both machines.
-* You need a basic familiarity with using CellProfiler for image analysis.  Don't worry - this is easy and you can find lots of good documentation and tutorial material on the CellProfiler website.
+* You need a basic familiarity with using CellProfiler for image analysis, in particular you should know how to create a simple pipeline. Don't worry - this is easy and you can find lots of good documentation and tutorial material on the CellProfiler website.
 * You should have a basic familiarity with Leica Matrix Screener, in particular you should know how to set up a scan pattern and how to set up some basic confocal scan jobs. We will provide some more details further down in this tutorial, but this can not be the replacement for the missing Matrix Screener manual.
 
 ### Download and Install
@@ -32,14 +33,17 @@ In particular, we have seen some missing functions on older versions of the Matr
 ### Module overview
 
 1. LCConnect ![LCC Module Screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ConnectModule.png)
+The LCConnect module is used to set the essential connection parameters, such as the IP address of the CAM server and the path to the shared network folder. For a feedback microscopy experiment you must have exactly one instance of this module in your pipeline. Typically you would put it at the beginning of the pipeline.
+
 2. LCCwaitForImage ![LCCwaitForImage screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/WaitForImageModule.png)
+This module will await notifications from the Matrix Screener CAM server. When a new image with the the specified job number has been captured by the microscope, the module will try to read the image relative to the shared folder path in the the LCCconnect module.
 3. LCCimageObject ![LCCimageObject screenshot average](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ImageObjectModule.png)
 and advanced
 ![LCC imageObject screenshot with advanced options](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/Image_object_module_advanced.png)
 
 ## Step-By-Step Tutorial
 
-# Overview
-# Starting Matrix Screener 
-# Setting up a spatial layout
+### Overview
+### Starting Matrix Screener 
+### Setting up a spatial layout
 # 
