@@ -162,10 +162,9 @@ Unfortunately, the "Wait for CAM job" option is not available on all versions of
 For simplicity we call these Hires jobs as our most common application scenario is to image a cell of interest with a much higher resolution (in X,Y,Z, nr of channels etc.). However, you can also create jobs for tasks such as bleaching, photoconverting or FRAPing your sample.
 From the collecting pattern, press "Add" and select "New Pattern". Give the new Pattern a meaningful name. 
 Within the pattern, add one or several jobs for acquiring your sample. If your Hi-res acquisition procedure can be placed in a single job you don't need to create a pattern. However, having the job in a pattern allows for greater flexibility later. For example you may want to insert a custom focus job that will focus on the part of the sample that you're zooming in on.
+You can apply several hires pattern and call different patterns for different kinds of objects (assuming your image analysis pipeline can discriminate between the different kinds).
 
-
-
-### Creating a focus map, setting drift compensation points
+### Assigning jobs, creating a focus map, setting drift compensation points
 
 ### Figuring out the job numbers
 ### Setting up your Cellprofiler pipeline
