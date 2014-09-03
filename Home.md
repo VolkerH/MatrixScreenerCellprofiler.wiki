@@ -185,7 +185,24 @@ in between. The idea is to capture the topology of samples that are not flat or 
 
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/startfocus_scan.png)
 
+Once the focus map has been created, the Z-positions during the actual scan will be relative to the focus map at each position.
+
+**Drift compensation points:** If the stage Z drive drifts during the acquisition, the focus map will no longer be accurate. Therefore you can assign drift compensation points to the scan fields. At a drift compensation point the AF Job will be triggered. If the focus has moved the focus map will be adjusted for all positions. 
+
 ### Figuring out the job numbers
+
+With our CellProfiler modules we only want to analyze images from the prescan job. However, the CellProfiler module receives all notifications from the CAM server, including those for auto focus and drift compensation jobs as well as CAM jobs. The CellProfiler module needs to be told which jobs to listen for and which jobs to ignore. 
+The only reliable way to do this in all MatrixScreener versions is the job number for each job. Unfortunately, this job number is assigned internally in the software and it is not visible anywhere in the Matrix Screener GUI. There are two ways to figure out the job number. Both rely on looking at the filename of the captured images. Assign your prescan job to the scan fields and start the scan using the "play" button.
+Now you can either look in the media path folder and find an image captured by the prescan job. The filename will look something like this:
+
+`.../Subfolder/experiment--2014_07_29_12_52_06/slide--S00/chamber--U00--V00/field--X01--Y00/image--L0000--S00--U00--V00--J25--E00--O01--X01--Y00--T0000--Z00--C01.ome.tif`
+
+look for the `--Jnn--` part of the filename, where nn stands for the job number (in this example nn is 25). 
+ 
+The second option to find the job number is to launch the program LeiCAMTester.exe that you may have received with your copy of Matrix Screener. LeiCAMTester will show you all notifications from the CAM server. You should see a notification including the file path when you run a scan with the prescan job. Look for the J in the filename.
+
+
+
 ### Setting up your Cellprofiler pipeline
 ### Putting it all together
 
