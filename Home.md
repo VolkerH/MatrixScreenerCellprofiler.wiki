@@ -90,10 +90,13 @@ _pixel offset_: you can specify a fixed pixel offset for both the X and Y coordi
 
 _invert and swap options_: sometimes the stage coordinates are in opposite directions of the image coordinates, or the axes are swapped around. Here, you can both flip any of the axes or swap x,y coordinates to correct for this.
 
-_which measurement ..._: Best to leave this at the default value. The other options rely on additional modules which are not documented yet.
+_which measurement ..._: It is recommended to leave this at the default value. The other options are experimental rely on additional modules which are not yet documented.
 
 
 ## Step-By-Step Tutorial
+
+The following sections should guide through the steps to set up a simple experiment that prescans a sample by taking low-resoultion acquisitions at positions on a regular grid throughout the sample.
+Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASAF and Matrix Screener. The GUI on newer versions of Matrix Screener (such as the versions for the SP8) looks very different, but the same concepts apply. You may have to search for the options in different tabs. 
 
 ### Overview
 * [Starting Matrix Screener and launching auto-export]( https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#starting-matrix-screener-and-launching-auto-export)
@@ -105,7 +108,19 @@ _which measurement ..._: Best to leave this at the default value. The other opti
 * [Putting it all together](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#putting-it-all-together)
 
 ### Starting Matrix Screener and launching auto-export
+
+* If you're using a separate machine to run CellProfiler, map the network drive on which you want to store the images for this experiment.
+* Start LASAF. 
+* In "Configuration" turn on the lasers that you need for your experiment, you won't be able to turn them on in Matrix Screener. 
+* Start Matrix screener. 
+* Click on the spanner/wrench icon in the top right corner. This should open a Settings Panel where you can enable the data exporter and set the export path. Set the path to a folder on your mapped network drive and enable the data exporter. The data exporter is a process that runs in the background. As soon as an image is captured the data exporter will copy it from its temporary location to the specified folder. You can also enable an auto-delete feature that will delete files from the temporary location once they have been exported successfully. 
+* Exit the configuration dialog by clicking on the matrix icon in the top right corner.
+
 ### Setting up a spatial layout
+
+Depending on your assay format, choose one of the pre-defined 
+
+
 ### Setting up AF, Prescan job, and Hires Pattern
 ### Creating a focus map, setting drift compensation points
 ### Figuring out the job numbers
