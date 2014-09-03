@@ -115,7 +115,7 @@ Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASA
 * [Starting Matrix Screener and launching auto-export]( https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#starting-matrix-screener-and-launching-auto-export)
 * [Setting up a spatial layout](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-a-spatial-layout)
 * [Setting up AF, Prescan job, and Hires Pattern](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-af-prescan-job-and-hires-pattern)
-* [Creating a focus map, setting drift compensation points](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#creating-a-focus-map-setting-drift-compensation-points)
+* [Assigning jobs, creating a focus map, setting drift compensation points](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#assigning-jobs-creating-a-focus-map-setting-drift-compensation-points)
 * [Figuring out the job numbers](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#figuring-out-the-job-numbers)
 * [Setting up your Cellprofiler pipeline](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-your-cellprofiler-pipeline)
 * [Putting it all together](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#putting-it-all-together)
@@ -164,7 +164,19 @@ From the collecting pattern, press "Add" and select "New Pattern". Give the new 
 Within the pattern, add one or several jobs for acquiring your sample. If your Hi-res acquisition procedure can be placed in a single job you don't need to create a pattern. However, having the job in a pattern allows for greater flexibility later. For example you may want to insert a custom focus job that will focus on the part of the sample that you're zooming in on.
 You can apply several hires pattern and call different patterns for different kinds of objects (assuming your image analysis pipeline can discriminate between the different kinds).
 
+Once you have set up your prescan and hires patterns, select the AF Job, ensure the sample is in focus and then re-apply the "Set Z to zero" and "Synchronize all z positions ..." steps outlined below. This should ensure that there is no focus offset between your different jobs/patterns.
+
+It is a good idea to save all your work. Select the "Setup Experiment" pattern and click on the floppy disk (an obsolote type of storage media) symbol. 
+![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/load_save.png)
+If you want to read your settings again, click on the folder symbol. 
+Be aware that there are also "Load/Save"-icons in the "Setup Jobs" tab, but those will only save individual job settings not the scan layout etc.
+
 ### Assigning jobs, creating a focus map, setting drift compensation points
+
+**Assign jobs:** It is possible to assign different jobs to each field of the spatial layout that was created with "Setup Template". For online feedback microscopy we typically want to assign the same prescan job to all fields.
+For this select the "Setup Experiment Tab". Click-drag across the scanfields to select them with a rectangular lasso. Then click on the "prescan" pattern listed on the right and click on "Assign Scan Job". Note that autofocus jobs won't show up in the list of jobs that you can assign.
+
+**Creating a focus map:**
 
 ### Figuring out the job numbers
 ### Setting up your Cellprofiler pipeline
