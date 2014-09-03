@@ -116,7 +116,7 @@ Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASA
 * [Setting up a spatial layout](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-a-spatial-layout)
 * [Setting up AF, Prescan job, and Hires Pattern](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-af-prescan-job-and-hires-pattern)
 * [Assigning jobs, creating a focus map, setting drift compensation points](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#assigning-jobs-creating-a-focus-map-setting-drift-compensation-points)
-* [Figuring out the job numbers](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#figuring-out-the-job-numbers)
+* [Figuring out the job number](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#figuring-out-the-job-number)
 * [Setting up your Cellprofiler pipeline](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-your-cellprofiler-pipeline)
 * [Putting it all together](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#putting-it-all-together)
 
@@ -189,7 +189,7 @@ Once the focus map has been created, the Z-positions during the actual scan will
 
 **Drift compensation points:** If the stage Z drive drifts during the acquisition, the focus map will no longer be accurate. Therefore you can assign drift compensation points to the scan fields. At a drift compensation point the AF Job will be triggered. If the focus has moved the focus map will be adjusted for all positions. 
 
-### Figuring out the job numbers
+### Figuring out the job number
 
 With our CellProfiler modules we only want to analyze images from the prescan job. However, the CellProfiler module receives all notifications from the CAM server, including those for auto focus and drift compensation jobs as well as CAM jobs. The CellProfiler module needs to be told which jobs to listen for and which jobs to ignore. 
 The only reliable way to do this in all MatrixScreener versions is the job number for each job. Unfortunately, this job number is assigned internally in the software and it is not visible anywhere in the Matrix Screener GUI. There are two ways to figure out the job number. Both rely on looking at the filename of the captured images. Assign your prescan job to the scan fields and start the scan using the "play" button.
@@ -197,13 +197,19 @@ Now you can either look in the media path folder and find an image captured by t
 
 `.../Subfolder/experiment--2014_07_29_12_52_06/slide--S00/chamber--U00--V00/field--X01--Y00/image--L0000--S00--U00--V00--J25--E00--O01--X01--Y00--T0000--Z00--C01.ome.tif`
 
-look for the `--Jnn--` part of the filename, where nn stands for the job number (in this example `nn` is 25). 
+look for the `--Jnn--` part of the filename, where `nn` stands for the job number (in this example `nn` is 25). 
  
 The second option to find the job number is to launch the program LeiCAMTester.exe that you may have received with your copy of Matrix Screener. LeiCAMTester will show you all notifications from the CAM server. You should see a notification including the file path when you run a scan with the prescan job. Look for the `--J` in the filename.
 
-
-
 ### Setting up your Cellprofiler pipeline
+
+Once you have set up everything in MatrixScreener, it is time to set up your CellProfiler pipeline.
+We assume that you have a basic understanding of image analysis and CellProfiler (you can look at tutorials and sample pipelines on the CellProfiler homepage if you need an introduction).
+Therefore the image analysis steps for segmenting and classifying your objects of interest automatically will not be covered in this tutorial. Also, these steps are likely to be slightly different for each application.
+Instead, we will rely on the CellProfiler module `IdentifyObjectsManually` which lets you draw around the objects of interest with the mouse.
+
+
+
 ### Putting it all together
 
 # Disclaimer
