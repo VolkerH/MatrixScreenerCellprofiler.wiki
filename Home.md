@@ -197,9 +197,9 @@ Now you can either look in the media path folder and find an image captured by t
 
 `.../Subfolder/experiment--2014_07_29_12_52_06/slide--S00/chamber--U00--V00/field--X01--Y00/image--L0000--S00--U00--V00--J25--E00--O01--X01--Y00--T0000--Z00--C01.ome.tif`
 
-look for the `--Jnn--` part of the filename, where nn stands for the job number (in this example nn is 25). 
+look for the `--Jnn--` part of the filename, where nn stands for the job number (in this example `nn` is 25). 
  
-The second option to find the job number is to launch the program LeiCAMTester.exe that you may have received with your copy of Matrix Screener. LeiCAMTester will show you all notifications from the CAM server. You should see a notification including the file path when you run a scan with the prescan job. Look for the J in the filename.
+The second option to find the job number is to launch the program LeiCAMTester.exe that you may have received with your copy of Matrix Screener. LeiCAMTester will show you all notifications from the CAM server. You should see a notification including the file path when you run a scan with the prescan job. Look for the `--J` in the filename.
 
 
 
