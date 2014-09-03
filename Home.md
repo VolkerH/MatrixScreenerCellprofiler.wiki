@@ -143,7 +143,12 @@ There are also pre-defined templates for plates/slides of certain manufacturers 
 * With the AF Job selected move the stage to a position where you can see your sample. Focus on the sample. When focusing the sample.
 * Select "Setup Experiment" from the tab register at the bottom.
 * Press the "Set all Z to zero" button and the right click into an empty area and select "Synchronize all Z positions of all jobs". Every time you need to manually adjust focus, it is recommended to follow the last three steps in sequence. The reason is that each job in Matrix Screener stores its own settings for the Z drive. To avoid having to manually synchronise the Z-position of each job individually, you can use the "Synchronize all Z position ..." function. This function uses the preexisting "AF Job" as a reference for the Z position. Therefore it is important to do all your manual focus adjustments with the AF Job selected. If you delete the "AF Job" and replace it with a different job with AF functionality you lose your ability to synchronise the Z-drives. In that case it is best to start setting up the jobs again from scratch. Newer Matrix Screener versions seem to allow specifying the job that is used as a Z reference.
-* With the sample in focus, we can now set up a prescan pattern. For this, select the "Setup Jobs" from the tab register. Add 
+* With the sample in focus, we can now set up a prescan pattern. For this, select the "Setup Jobs" from the tab register. Click on "Add" and select "New Pattern". 
+![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/Insert_Add.png)
+Now you should see the "New Pattern" in the list of jobs as well as a new register tab next to the "collective pattern". Rename the pattern, you may want to assign a name such as "prescan". Select the prescan pattern from the register tab. Click on "Add" and select "New Sequential Job". You should now have a sequential imaging job within your prescan pattern. Adjust the imaging parameters as required for your application. Click on "Add" and select "New Wait for CAM job" ("Wait for external command" on some newer systems). This wait for CAM job will show a dialog box and wait until it receives a notification from the LCCimageObject Cellprofiler module or you click on the dialog box. Unfortunately, the "Wait for CAM job" option is not available on all versions of Matrix Screener. If your microscope can't be upgraded to a newer version of Matrix Screener is to select the option "Add" -> "New Pause" and set the pause length to a time that is slightly longer than your CellProfiler image analysis pipeline will require in the worst case.
+
+
+
 
 
 ### Creating a focus map, setting drift compensation points
