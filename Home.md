@@ -128,12 +128,22 @@ Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASA
 
 ### Setting up a spatial layout
 
-* Depending on your assay format, choose from one of the pre-defined application templates, e.g. a rectangular grid pattern is useful for scanning coverslip of slides, the multiple rectangular grids pattern is useful for multi-well plates. Mark and find is useful if you want to hand pick a number of cells and follow them with a time-lapse. 
+* Depending on your assay format, choose from one of the pre-defined application templates, e.g. a simple regular grid pattern is useful for scanning coverslip of slides, the multiple rectangular grids pattern is useful for multi-well plates. If you have a more complicated layout, choose one of the other pattern types.
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/select_app_crop.png)
-There are also pre-defined templates for plates/slides of certain manufacturers but we would recommend to set up your own template based on the actual dimensions. 
-* ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/setup_template_crop.png)
+* Once you have selected the type of Matrix screener app you want to use, you can set up your template by clicking on "Setup Template" from the lower tab register.
+Typically you will have to set the number and spacing of fields in x and y directions and additionally the number and spacing of wells for the multiple regular grids pattern. Then, move the stage to the top left corner and press "Learn Start Coordinate". In the screenshot below these settings are shown on the top right. Note that the "Field Gap (Pixel)" and "Field Diameter (Pixel") settings only affect the representation in the GUI and not the physical layout of the pattern.  
+![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/setup_template_crop.png)
+There are also pre-defined templates for plates/slides of certain manufacturers but it often to set up your own template based on the actual dimensions.  
 
 ### Setting up AF, Prescan job, and Hires Pattern
+
+* Click on "Setup Jobs" from the tab register at the bottom. 
+* By default you should see an "AF Job" and another job. The pre-defined "AF Job" has special significance for synchronising Z-positions and therefore should not be deleted. Set the AF Job parameters (scanner speed, resolution, zoom, laser power, PMT voltage, spectral sliders and Z-search range) such that they work for your sample. Often, a very small image, e.g. 64x64 will be completely sufficient for auto focus.
+* With the AF Job selected move the stage to a position where you can see your sample. Focus on the sample. When focusing the sample.
+* Select "Setup Experiment" from the tab register at the bottom.
+* Press the "Set all Z to zero" button and the right click into an empty area and select "Synchronize all Z-drives of all jobs". Every time you need to manually adjust focus, it is recommended to follow the last three steps in sequence. The reason is that each job in Matrix Screener stores its own settings for the Z drive. To avoid having to manually synchronise the Z-position of each job individually, you can use the "Syncrhonize all Z-drives ..." function. This function uses the preexisting "AF Job" as a reference for the Z position. Therefore it is important to do all your manual focus adjustments with the AF Job selected. If you delete the "AF Job" and replace it with a different job with AF functionality you lose your ability to synchronize the Z-drives. In that case it is best to start setting up the jobs again from scratch. 
+
+
 ### Creating a focus map, setting drift compensation points
 ### Figuring out the job numbers
 ### Setting up your Cellprofiler pipeline
