@@ -122,13 +122,16 @@ Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASA
 * Start LASAF. 
 * In "Configuration" turn on the lasers that you need for your experiment, you won't be able to turn them on in Matrix Screener. 
 * Start Matrix screener. 
-* Click on the spanner/wrench icon in the top right corner. This should open a Settings Panel where you can enable the data exporter and set the export path. Set the path to a folder on your mapped network drive and enable the data exporter. The data exporter is a process that runs in the background. As soon as an image is captured the data exporter will copy it from its temporary location to the specified folder. You can also enable an auto-delete feature that will delete files from the temporary location once they have been exported successfully. 
+* Click on the spanner/wrench icon in the top right corner. This should open a Settings Panel where you can enable the data exporter and set the media path. Set the path to a folder on your mapped network drive and enable the data exporter. The data exporter is a process that runs in the background. As soon as an image is captured the data exporter will copy it from its temporary location to the specified folder. You can also enable an auto-delete feature that will delete files from the temporary location once they have been exported successfully. 
+![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/816ec6d18a10161160bb0f0c9527bd3ccfa4b275/doc/images/matrix_settings.PNG)
 * Exit the configuration dialog by clicking on the matrix icon in the top right corner.
 
 ### Setting up a spatial layout
 
-Depending on your assay format, choose from one of the pre-defined application templates, e.g. a rectangular grid is useful for scanning coverslip of slides, multiple rectangular grids with subpositions is useful for multi-well plates. 
-
+* Depending on your assay format, choose from one of the pre-defined application templates, e.g. a rectangular grid pattern is useful for scanning coverslip of slides, the multiple rectangular grids pattern is useful for multi-well plates. Mark and find is useful if you want to hand pick a number of cells and follow them with a time-lapse. 
+![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/select_app_crop.png)
+There are also pre-defined templates for plates/slides of certain manufacturers but we would recommend to set up your own template based on the actual dimensions. 
+* ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/setup_template_crop.png)
 
 ### Setting up AF, Prescan job, and Hires Pattern
 ### Creating a focus map, setting drift compensation points
