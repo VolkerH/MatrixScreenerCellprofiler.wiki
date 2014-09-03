@@ -122,6 +122,7 @@ Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASA
 * Start LASAF. 
 * In "Configuration" turn on the lasers that you need for your experiment, you won't be able to turn them on in Matrix Screener. 
 * Start Matrix screener. 
+![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/start_matrix_screener.png)
 * Click on the spanner/wrench icon in the top right corner. This should open a Settings Panel where you can enable the data exporter and set the media path. Set the path to a folder on your mapped network drive and enable the data exporter. The data exporter is a process that runs in the background. As soon as an image is captured the data exporter will copy it from its temporary location to the specified folder. You can also enable an auto-delete feature that will delete files from the temporary location once they have been exported successfully. 
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/816ec6d18a10161160bb0f0c9527bd3ccfa4b275/doc/images/matrix_settings.PNG)
 * Exit the configuration dialog by clicking on the matrix icon in the top right corner.
