@@ -15,6 +15,15 @@ C.Tischer, V.Hilsenstein, K.Hanson, R.Pepperkok, _Adaptive Fluorescence Microsco
 
 Note that the modules have undergone some minor changes since the book chapter was written, the naming is slightly different and the connection settings that were previously included in both modules have been moved to a third module.
 
+# Application scenarios
+
+Most application scenarios at our facility can more or less be summarized as finding a rare (either in time or space) event and launching a complex acquisition pattern.
+Here are some examples.
+
+* Finding samples that are sparsely distributed on a coverslip and image them at high magnification. If you don't need oil immersion you can scan the coverslip with a log magnification objective e.g. (5x or 10x), segment the overview images to find the objects of interest and launch a different job with higher magnification objective (e.g. 40x) to capture a Z-stack with multiple channels. 
+* Run a multi-position timelapse experiments, e.g. capture images of cells expressing a nuclear marker every 5 minutes. Design an imaging pipeline that can recognize cells entering mitosis, then start a high-resolution time-lapse acquisition to follow an individual cell through mitosis. 
+* Scan a mixed population sample for certain phenotypes, then photo-manipulate (e.g. FRAP or photoconvert) cells of this phenotype specifically. 
+
 ## Getting Started
 
 ### Requirements
@@ -118,7 +127,7 @@ Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASA
 
 ### Setting up a spatial layout
 
-Depending on your assay format, choose one of the pre-defined 
+Depending on your assay format, choose from one of the pre-defined application templates, e.g. a rectangular grid is useful for scanning coverslip of slides, multiple rectangular grids with subpositions is useful for multi-well plates. 
 
 
 ### Setting up AF, Prescan job, and Hires Pattern
