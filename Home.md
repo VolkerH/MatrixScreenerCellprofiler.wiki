@@ -167,7 +167,9 @@ You can apply several hires pattern and call different patterns for different ki
 Once you have set up your prescan and hires patterns, select the AF Job, ensure the sample is in focus and then re-apply the "Set Z to zero" and "Synchronize all z positions ..." steps outlined below. This should ensure that there is no focus offset between your different jobs/patterns.
 
 It is a good idea to save all your work. Select the "Setup Experiment" pattern and click on the floppy disk (an obsolote type of storage media) symbol. 
+
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/load_save.png)
+
 If you want to read your settings again, click on the folder symbol. 
 Be aware that there are also "Load/Save"-icons in the "Setup Jobs" tab, but those will only save individual job settings not the scan layout etc.
 
@@ -177,6 +179,11 @@ Be aware that there are also "Load/Save"-icons in the "Setup Jobs" tab, but thos
 For this select the "Setup Experiment Tab". Click-drag across the scanfields to select them with a rectangular lasso. Then click on the "prescan" pattern listed on the right and click on "Assign Scan Job". Note that autofocus jobs won't show up in the list of jobs that you can assign.
 
 **Creating a focus map:**
+Matrix Screener can create a so-called focus map by running the "AF Job" at several positions of the scan pattern.
+It records the different focus Z positions at the different locations and interpolates the results for the positions
+in between. The idea is to capture the topology of samples that are not flat or are not mounted perfectly level in the stage insert. You can start the focus scan by pressing on the matrix symbol to the left of the start button.
+
+![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/startfocus_scan.png)
 
 ### Figuring out the job numbers
 ### Setting up your Cellprofiler pipeline
