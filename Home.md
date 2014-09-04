@@ -227,16 +227,18 @@ Set up the following pipeline:
 
 For an in-depth description of the individual modules, refer to the [Module Overview.](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#module-overview)
 
-In the `LCConnect` Module, enter the IP address of the CAM server and the path to the shared folder (Media Path in Matrix Screener settings).
-
-In the `LCCwaitForImage` module, set [the job number of your prescan job](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#figuring-out-the-job-number). 
+* In the `LCConnect` Module, enter the IP address of the CAM server and the path to the shared folder (Media Path in Matrix Screener settings).
+* In the `LCCwaitForImage` module, set [the job number of your prescan job](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#figuring-out-the-job-number). 
 Tick the `Flush pending messages` checkbox. Set `Output image name` to a meaningful name of your choice, e.g. "prescan". Leave the other settings at their default values.  
-
-In the `IdentifyObjectsManually` mmdule, under input image select the name that you assigned to the image in the `LCCwaitForImage` above, e.g. "prescan". Put in a meaningful name in the `Name the objects to be identified` dialog.
-
-In the `LCCImageObject` module, select the object name that you assigned in `IdentifyObjectsManually`. In the `Name of CAM job` field enter the name of the acquisition job or pattern that you want to execute for each object.
+* In the `IdentifyObjectsManually` mmdule, under input image select the name that you assigned to the image in the `LCCwaitForImage` above, e.g. "prescan". Put in a meaningful name in the `Name the objects to be identified` dialog.
+* In the `LCCImageObject` module, select the object name that you assigned in `IdentifyObjectsManually`. In the `Name of CAM job` field enter the name of the acquisition job or pattern that you want to execute for each object.
 
 ### Starting your experiment
+
+If you followed the steps above, everything should be in place to start the experiment.
+
+
+
 
 ### Troubleshooting 
 
