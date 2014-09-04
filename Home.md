@@ -251,8 +251,18 @@ Note: if you want to start another run and experience problems, it is recommende
 
 **Tools**
 There are two important tools for debugging problems with the `LCC...`-module suite.
+
 1. LeiCAMTester: This is a windows program that can listen to the communication from the CAM server. If you don't have LeiCAMTester you can also use the telnet program from the commandline (should be available on most operating systems). Type `telnet 127.0.0.1 8895` on the commandline of your operating system. Replace `127.0.0.1` with the IP address of the computer running the CAM server unless you run `telnet` on the same computer.
+
 2. CellProfiler console output: If you start CellProfiler on Windows, it opens a console (cmd.exe) window in the background. There, you should see diagnostic output and error messages from CellProfiler and its modules. The `LCC...`-Modules are particularly chatty and you should see information about new images, timeouts etc. You don't have to understand all of these but some of these messages may help you to solve problems.
+
+**Common problems**
+
+* CellProfiler doesn't show the `LCC...` modules: Did you set the plugin path correctly? Have you restarted CellProfiler for the new plugins path setting to take effect? Did you copy all the necessary `.py` files from the github repository into your plugins folder?
+* Cellprofiler produces an error message and stops the analysis run after you press "Analyze images": test your network settings. Did you set the correct IP address? Are the machine running Cellprofiler and the Machine running Matrix Screener on the same network and can they talk to each other? Try to ping the microscope computer machine.
+Did you tick the CAM box in Matrix Screener to activate the server?
+* CellProfiler remains in an endless loop, even when prescan images appear: Did you set the job number correctly?
+* CellProfiler stops with an error message after the first prescan image: Check whether you specified the correct folder in both Matrix Screener and the `LCConnect` module. It must be the identical folder, but the paths may differ on the two different machines. If the folder is correct.
 
 Test network settings. 
 
