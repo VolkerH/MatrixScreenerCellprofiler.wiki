@@ -219,9 +219,10 @@ Set up the following pipeline:
 
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/pipeline_overview.png)
 
-In the LCC Connect Module, enter the IP address of the CAM server and the path to the shared folder (Media Path in Matrix Screener settings).
+In the `LCConnect` Module, enter the IP address of the CAM server and the path to the shared folder (Media Path in Matrix Screener settings).
 
-In the LCCwaitForImage module, set the job number of your prescan job. 
+In the `LCCwaitForImage` module, set [the job number of your prescan job](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#figuring-out-the-job-number). 
+Tick the `Flush pending messages` checkbox. Set `Output image name` to a meaningful name of your choice, e.g. "prescan". Leave the other settings at their default values.  
 
 ### Putting it all together
 
