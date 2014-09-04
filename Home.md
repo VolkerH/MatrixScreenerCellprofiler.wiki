@@ -64,9 +64,7 @@ Options:
 _IP Adress:_ Specify the IP address of the computer running Matrix Screener/CAM Server. If you're runnning CellProfiler on the same machine as Matrix Screener you can specify the loopback device ('127.0.0.1').
 _Path to images:_ Set the path of the Matrix Screener export folder here (this will often be a network share). Make sure that you specify the folder path under which this folder is accessible on the machine running CellProfiler.
 
-**LCCwaitForImage** 
-
-This module will await notifications from the Matrix Screener CAM server. When a new image with the the specified job number has been captured by the microscope, the module will try to read the image relative to the shared folder path in the the LCCconnect module. This module can only be present once in each pipeline.
+**LCCwaitForImage** This module will await notifications from the Matrix Screener CAM server. When a new image with the the specified job number has been captured by the microscope, the module will try to read the image relative to the shared folder path in the the LCCconnect module. This module can only be present once in each pipeline.
 ![waitForImage screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/WaitForImageModule.png)
 
 There are several options:
@@ -84,9 +82,7 @@ There are several options:
 `Read additional channel:` you can tick this to get options for reading additional input channels.
 `Z-Stack handling:` this gives you the option to create projections of Z-stacks on the fly. Only the projection image will be available downstream in the pipeline, the individual slices are not kept.
 
-**LCCimageObject** 
-
-The LCCimageObject module sends the coordinates of objects identified with the Cellprofiler pipeline to the microscope and invokes a job or pattern on the microscope for each of these objects.
+**LCCimageObject** The LCCimageObject module sends the coordinates of objects identified with the Cellprofiler pipeline to the microscope and invokes a job or pattern on the microscope for each of these objects.
 You can have several LCCimageObject modules in a single pipeline, for example when you want to invoke different imaging jobs for different objects.
 ![LCCimageObject screenshot average](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ImageObjectModule.png)
 `Input object name:`  Specify the name of the CellProfiler object set. The coordinated of each object in the set are added to the CAM list.
