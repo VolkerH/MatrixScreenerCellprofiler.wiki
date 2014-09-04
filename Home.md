@@ -114,11 +114,14 @@ Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASA
 ### Overview
 * [Starting Matrix Screener and launching auto-export]( https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#starting-matrix-screener-and-launching-auto-export)
 * [Setting up a spatial layout](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-a-spatial-layout)
+* [Enable CAM server](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#enable-cam-server)
 * [Setting up AF, Prescan job, and Hires Pattern](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-af-prescan-job-and-hires-pattern)
 * [Assigning jobs, creating a focus map, setting drift compensation points](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#assigning-jobs-creating-a-focus-map-setting-drift-compensation-points)
 * [Figuring out the job number](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#figuring-out-the-job-number)
 * [Setting up your Cellprofiler pipeline](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-your-cellprofiler-pipeline)
-* [Putting it all together](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#putting-it-all-together)
+* [Starting your experiment](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#starting-your-experiment)
+* [Troubleshooting](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#troubleshooting)
+
 
 ### Starting Matrix Screener and launching auto-export
 
@@ -219,12 +222,27 @@ Set up the following pipeline:
 
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/pipeline_overview.png)
 
+https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#module-overview
 In the `LCConnect` Module, enter the IP address of the CAM server and the path to the shared folder (Media Path in Matrix Screener settings).
 
 In the `LCCwaitForImage` module, set [the job number of your prescan job](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#figuring-out-the-job-number). 
 Tick the `Flush pending messages` checkbox. Set `Output image name` to a meaningful name of your choice, e.g. "prescan". Leave the other settings at their default values.  
 
-### Putting it all together
+In the `IdentifyObjectsManually` mmdule, under input image select the name that you assigned to the image in the `LCCwaitForImage` above, e.g. "prescan". Put in a meaningful name in the `Name the objects to be identified` dialog.
+
+In the `LCCImageObject` module, select the object name that you assigned in `IdentifyObjectsManually`. In the `Name of CAM job` field enter the name of the acquisition job or pattern that you want to execute for each object.
+
+### Starting your experiment
+
+### Troubleshooting 
+
+Test network settings. 
+
+Check shared folder name. 
+
+Check stage direction. 
+
+
 
 # Disclaimer
 
