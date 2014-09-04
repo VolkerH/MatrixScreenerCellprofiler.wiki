@@ -224,7 +224,6 @@ Set up the following pipeline:
 
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/pipeline_overview.png)
 
-
 For an in-depth description of the individual modules, refer to the [Module Overview.](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#module-overview)
 
 * In the `LCConnect` Module, enter the IP address of the CAM server and the path to the shared folder (Media Path in Matrix Screener settings).
@@ -236,6 +235,8 @@ Tick the `Flush pending messages` checkbox. Set `Output image name` to a meaning
 ### Starting your experiment
 
 If you followed the steps above, everything should be in place to start the experiment.
+For this, simply start the CellProfiler pipeline by clicking on the `Analyze images` button in the bottom right corner. The `LCConnect` module will set up a connection to the CAM server, this only happens on the first cycle of the pipeline, the network connection will remain open for successive image cycles. 
+The `LCCwaitForImage` shou
 
 
 
