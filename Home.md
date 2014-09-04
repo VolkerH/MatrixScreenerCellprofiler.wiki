@@ -140,6 +140,13 @@ Typically you will have to set the number and spacing of fields in x and y direc
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/setup_template_crop.png)
 There are also pre-defined templates for plates/slides of certain manufacturers but it often to set up your own template based on the actual dimensions.  
 
+
+### Enable CAM Server
+
+Activate the CAM server within Matrix screener by ticking the CAM box in the following dialog of the "Setup Experiment" tab register:
+![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/checkboxCAM.png)
+
+
 ### Setting up AF, Prescan job, and Hires Pattern
 
 **AF Job**:
@@ -209,7 +216,10 @@ Therefore the image analysis steps for segmenting and classifying your objects o
 Instead, we will rely on the CellProfiler module `IdentifyObjectsManually` which lets you draw around the objects of interest with the mouse.
 
 Set up the following pipeline
+
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/pipeline_overview.png)
+
+* In the LCC Connect Module
 
 ### Putting it all together
 
