@@ -235,13 +235,24 @@ Tick the `Flush pending messages` checkbox. Set `Output image name` to a meaning
 ### Starting your experiment
 
 If you followed the steps above, everything should be in place to start the experiment.
-For this, simply start the CellProfiler pipeline by clicking on the `Analyze images` button in the bottom right corner. The `LCConnect` module will set up a connection to the CAM server, this only happens on the first cycle of the pipeline, the network connection will remain open for successive image cycles. 
-The `LCCwaitForImage` shou
 
+1. Start the CellProfiler pipeline by clicking on the `Analyze images` button in the bottom right corner. The `LCConnect` module will set up a connection to the CAM server, this only happens on the first cycle of the pipeline, the network connection will remain open for successive image cycles. 
+The `LCCwaitForImage` should now be waiting for notifications about new images from the CAM server. As the module remains in a loop until it receives a notification, the CellProfiler GUI may become unresponsive.
+2. Start the Matrix Screener scan by pressing the play button (right arrow)in the Setup Experiment tab register:
+3. Matrix Screener should now be taking a prescan image (after running a drift compensation if selected) and then show a dialog window that it is Waiting for a CAM notification. 
+4. As soon as the prescan image has been captured and saved, the `LLCwaitForImage` module should have received a notification and loaded the image. It will automatically progress to the `IdentifyObjectsManually` module.
+5. In the `IdentifyObjectsManually` module you will see the prescan image (it may be rotated as CellProfiler and MatrixScreener do not use the same axes directions). You can use the mouse to drag outlines around one or several objects of interest. Click the button when you're finished. In a "real" experiment, you will typically replace the `IdentifyObjectsManually` module with a series of CellProfiler modules that can segment and classify the objects automatically. Nevertheless, using  `IdentifyObjectsManually` is often a useful first step for testing and debugging the overall workflow before spending effort on the image analysis/classification.
+6. The `LCCImageObject` module should now be starting the high-resolution scan pattern for each of the objects you identified.
+7. When Matrix Screener has finished with the prescan, you can press CellProfiler's Stop button. Note that the pipeline may not stop immediately as the GUI can be unresponsive for several tens of seconds when listening for notifications. 
 
-
+Note: if you want to start another run and experience problems, it is recommended to close and restart CellProfiler as there are sometimes problems with the socket object in the `LCConnect` module that handles the network communication. 
 
 ### Troubleshooting 
+
+**Tools**
+There are two important tools for debugging problems with the `LCC...`-module suite.
+1. LeiCAMTester: This is a windows program that can listen to the communication from the CAM server. If you don't have LeiCAMTester you can also use the telnet program from the commandline (should be available on most operating systems). Type `telnet 127.0.0.1 8895` on the commandline of your operating system. Replace `127.0.0.1` with the IP address of the computer running the CAM server unless you run `telnet` on the same computer.
+2. CellProfiler console output: If you start CellProfiler on Windows, it opens a console (cmd.exe) window in the background. There, you should see diagnostic output and error messages from CellProfiler and its modules. The `LCC...`-Modules are particularly chatty and you should see information about new images, timeouts etc. You don't have to understand all of these but some of these messages may help you to solve problems.
 
 Test network settings. 
 
