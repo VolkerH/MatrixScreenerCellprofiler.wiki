@@ -227,10 +227,10 @@ Instead, we will rely on the CellProfiler module `IdentifyObjectsManually` which
 
 Set up the following pipeline:
 
+![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/pipeline_overview.png)
 
-(https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/pipeline_overview.png)
 
-For an in-depth description of the individual modules, refer to the ![Module Overview](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#module-overview)
+For an in-depth description of the individual modules, refer to the [Module Overview.](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#module-overview)
 
 In the `LCConnect` Module, enter the IP address of the CAM server and the path to the shared folder (Media Path in Matrix Screener settings).
 
