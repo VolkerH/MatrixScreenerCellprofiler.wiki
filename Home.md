@@ -203,8 +203,8 @@ Once the focus map has been created, the Z-positions during the actual scan will
 
 ### Figuring out the job number
 
-With our CellProfiler modules we only want to analyze images from the prescan job. However, the CellProfiler module receives all notifications from the CAM server, including those for auto focus and drift compensation jobs as well as CAM jobs. The CellProfiler module needs to be told which jobs to listen for and which jobs to ignore. 
-The only reliable way to do this in all MatrixScreener versions is the job number for each job. Unfortunately, this job number is assigned internally in the software and it is not visible anywhere in the Matrix Screener GUI. There are two ways to figure out the job number. Both rely on looking at the filename of the captured images. Assign your prescan job to the scan fields and start the scan using the "play" button.
+The CellProfiler pipeline is intended to analyze images from the prescan job. However, the `LCCwaitForImage` module receives all notifications from the CAM server, including those for auto focus, drift compensation jobs and CAM jobs. The CellProfiler module needs to be told for which images to analyse and which to ignore. 
+The only reliable way to do this in all MatrixScreener versions is by the job number of the images. Unfortunately, this job number is assigned internally in the software and it is not visible anywhere in the Matrix Screener GUI. There are two ways to figure out the job number. Both rely on looking at the filename of the captured images. Assign your prescan job to the scan fields and start the scan using the "play" button.
 Now you can either look in the media path folder and find an image captured by the prescan job. The filename will look something like this:
 
 `.../Subfolder/experiment--2014_07_29_12_52_06/slide--S00/chamber--U00--V00/field--X01--Y00/image--L0000--S00--U00--V00--J25--E00--O01--X01--Y00--T0000--Z00--C01.ome.tif`
