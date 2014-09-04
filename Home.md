@@ -10,7 +10,7 @@ Getting Started
 Module overview
 Step-By-Step Tutorial
 
-## Aim: Creating an online feedback loop between image analysis and confocal microscopy
+## Background: Creating an online feedback loop between image analysis and confocal microscopy
 
 The LCC modules for Cellprofiler enable you to create an online feedback loop between a Leica microscope running [HCS-A software](http://www.leica-microsystems.com/products/confocal-microscopes/details/product/leica-hcs-a-2/) (we will call this Matrix Screener and/or CAM server in the remainder of this document) and the batch image analysis package [CellProfiler](http://cellprofiler.org/).
 
