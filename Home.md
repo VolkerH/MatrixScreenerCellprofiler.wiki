@@ -215,11 +215,13 @@ We assume that you have a basic understanding of image analysis and CellProfiler
 Therefore the image analysis steps for segmenting and classifying your objects of interest automatically will not be covered in this tutorial. Also, these steps are likely to be slightly different for each application.
 Instead, we will rely on the CellProfiler module `IdentifyObjectsManually` which lets you draw around the objects of interest with the mouse.
 
-Set up the following pipeline
+Set up the following pipeline:
 
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/pipeline_overview.png)
 
-* In the LCC Connect Module
+In the LCC Connect Module, enter the IP address of the CAM server and the path to the shared folder (Media Path in Matrix Screener settings).
+
+In the LCCwaitForImage module, set the job number of your prescan job. 
 
 ### Putting it all together
 
