@@ -4,11 +4,11 @@ This documentation is currently being written. Expect to see big gaps in the doc
 # LCC Modules for CellProfiler
 
 ## Outline: 
-Aim: Creating an online feedback loop between image analysis and confocal microscopy
-Application scenarios
-Getting Started
-Module overview
-Step-By-Step Tutorial
+* [Background: Creating an online feedback loop between image analysis and confocal microscopy](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#background-creating-an-online-feedback-loop-between-image-analysis-and-confocal-microscopy)
+* [Application scenarios](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#application-scenarios) 
+* [Getting Started](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#getting-started)
+* [Module Overview](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#module-overview)
+* [Step-by-Step Tutorial](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#step-by-step-tutorial)
 
 ## Background: Creating an online feedback loop between image analysis and confocal microscopy
 
