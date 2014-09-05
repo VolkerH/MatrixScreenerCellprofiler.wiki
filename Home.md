@@ -11,7 +11,7 @@ Heidelberg, Germany
 * [Getting Started](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#getting-started)
 * [Module Overview](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#module-overview)
 * [Step-by-Step Tutorial](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#step-by-step-tutorial)
-* [Automating the image Analysis](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#automating-the-image-analysis)
+* [Automating the image analysis](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#automating-the-image-analysis)
 
 ## Background: Creating an online feedback loop between image analysis and confocal microscopy
 
@@ -30,18 +30,18 @@ Note that the modules have undergone some minor changes since the book chapter w
 Most application scenarios at our facility can more or less be summarized as finding a rare (either in time or space) event and launching a complex acquisition pattern.
 Here are some examples.
 
-* Finding samples that are sparsely distributed on a coverslip and image them at high magnification. If you don't need oil immersion you can scan the coverslip with a log magnification objective e.g. (5x or 10x), segment the overview images to find the objects of interest and launch a different job with higher magnification objective (e.g. 40x) to capture a Z-stack with multiple channels. 
-* Run a multi-position timelapse experiments, e.g. capture images of cells expressing a nuclear marker every 5 minutes. Design an imaging pipeline that can recognize cells entering mitosis, then start a high-resolution time-lapse acquisition to follow an individual cell through mitosis. 
-* Scan a mixed population sample for certain phenotypes, then photo-manipulate (e.g. FRAP or photoconvert) cells of this phenotype specifically. 
+* Finding samples that are sparsely distributed on a coverslip and image them at high magnification. If you don't need oil immersion you can scan the coverslip with a log magnification objective e.g. (5x or 10x), segment the overview images to find the objects of interest and launch a different job with higher confocal zoom setting or a higher magnification objective to capture a Z-stack with multiple channels. 
+* Run a multi-position time lapse experiment, e.g. capture images of cells expressing a nuclear marker every 5 minutes. Using an image analysis pipeline that can recognise cells entering mitosis, start a high-resolution time-lapse acquisition to follow an individual cells through mitosis. 
+* Scan a mixed population sample for certain phenotype in order to selectively photo-manipulate (e.g. FRAP or photoconvert) cells of this phenotype. 
 
 ## Getting Started
 
 ### Requirements
 
-**Microscope:** You will need a Leica microscope that is capable of running the Leica Matrix Screener software/CAM server. Of course, you will also have to have the Matrix Screener software with CAM server installed. There are many different hardware platforms and several versions and subversions of the Matrix Screener software. At the EMBL Advanced Light Microscopy Facility we have successfully used our modules on Leica SP5 and Leica SP8 confocal microscopes with motorized stages. However, be aware that your configuration may differ and things may not work. 
+**Microscope:** You will need a Leica microscope that is capable of running the Leica Matrix Screener software/CAM server. You will also have to have the Matrix Screener software with CAM server installed. There are several different microsope hardware platforms and several versions/subversions of the Matrix Screener software, each with slightly different functionality. At the EMBL Advanced Light Microscopy Facility we have successfully used our modules on Leica SP5 and Leica SP8 confocal microscopes. However, be aware that your configuration may differ and things may not work. 
 In particular, we have seen some missing functions on older versions of the Matrix Screener software. Even if some functions are missing it is often possible to find a workaround.
 
-**Software:** A computer running CellProfiler version 2.0.11710. You can download this from the CellProfiler website for your platform under download/previous versions [direct link](http://cellprofiler.org/previousReleases.shtml). Note that the LCC currently are not compatible with the newer 2.1.xxxx versions of Cellprofiler. We have tested our modules on Windows and Mac OS X but they should also run on Linux. You can run CellProfiler on the same computer that is also running the Leica software but we prefer using a separate computer.
+**Software:** A computer running CellProfiler version 2.0.11710. You can download this from the CellProfiler website for your operating system under download/previous versions section [of the download page](http://cellprofiler.org/previousReleases.shtml). Note that the LCC modules are currently not compatible with the newer 2.1.x versions of Cellprofiler. We have tested our modules on Windows and Mac OS X but they should also run on Linux. You can run CellProfiler on the same computer that is also running the Leica software but we prefer using a separate computer.
 
 **Network:** If you do run CellProfiler on a separate computer you need to make sure that it is on the same network as the computer running the Leica software and that there is a shared folder for storing the images that is accessible from both machines.
 
@@ -60,19 +60,21 @@ In particular, we have seen some missing functions on older versions of the Matr
 ## Module overview
 
 **LCConnect**
-The LCConnect module is used to set the essential connection parameters. For a feedback microscopy experiment you must have exactly one instance of this module in your pipeline. Typically you would put it at the beginning of the pipeline.
+The LCConnect module is used to set the essential connection parameters. For a feedback microscopy experiment you must include exactly one instance of this module in your pipeline. Typically you would put it at the beginning of the pipeline.
 ![LCC Module Screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ConnectModule.png)
 
 Options:
-_IP Adress:_ Specify the IP address of the computer running Matrix Screener/CAM Server. If you're runnning CellProfiler on the same machine as Matrix Screener you can specify the loopback device ('127.0.0.1').
-_Path to images:_ Set the path of the Matrix Screener export folder here (this will often be a network share). Make sure that you specify the folder path under which this folder is accessible on the machine running CellProfiler.
 
-**LCCwaitForImage** This module will await notifications from the Matrix Screener CAM server. When a new image with the the specified job number has been captured by the microscope, the module will try to read the image relative to the shared folder path in the the LCCconnect module. This module can only be present once in each pipeline.
+`IP Adress:` Specify the IP address of the computer running Matrix Screener/CAM Server. If you're runnning CellProfiler on the same machine as Matrix Screener you can specify the loopback device ('127.0.0.1').
+
+`Path to images:` Set the path of the Matrix Screener export folder here (this will often be a network share). Make sure that you specify the folder path under which this folder is accessible on the machine running CellProfiler.
+
+**LCCwaitForImage** This module will await notifications from the Matrix Screener CAM server. When a new image with the specified job number has been captured by the microscope, the module will try to read the image relative to the shared folder path in the the LCCconnect module. This module can only be present once in each pipeline.
 ![waitForImage screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/WaitForImageModule.png)
 
 There are several options:
 
-`Job number:` You need to specify the job number of the imaging job that corresponds to your prescan. This is important as one typically doesn't want to analyze images generated by an autorfocus or drift compensation job. If you specify -1 here, the module will take the job number of the first image of which it receives a notification. This can go wrong if you have drift compensation or autofocus jobs.
+`Job number:` You need to specify the job number of the imaging job that corresponds to your prescan. This is important as one typically doesn't want to analyse images generated by an autofocus or drift compensation job. If you specify -1 here, the module will take the job number of the first image of which it receives a notification. This can go wrong if you have drift compensation or autofocus jobs.
 
 `Flush pending messages:`  This will flush any pending communication between CellProfiler and the CAM server that may still be in a receive buffer. This is usually a good idea.
 
@@ -82,15 +84,18 @@ There are several options:
 
 `Output Image Name:` provide the name with which CellProfiler can identify the image in the downstream pipeline modules
 
-`Read additional channel:` you can tick this to get options for reading additional input channels.
+`Read additional channel:` you can tick this to reveal options for reading additional input channels.
+
 `Z-Stack handling:` this gives you the option to create projections of Z-stacks on the fly. Only the projection image will be available downstream in the pipeline, the individual slices are not kept.
 
-**LCCimageObject** The LCCimageObject module sends the coordinates of objects identified with the Cellprofiler pipeline to the microscope and invokes a job or pattern on the microscope for each of these objects.
-You can have several LCCimageObject modules in a single pipeline, for example when you want to invoke different imaging jobs for different objects.
+**LCCimageObject** The LCCimageObject module sends the coordinates of objects identified with the Cellprofiler pipeline to the microscope and invokes an acquisition job/pattern on the microscope for each of these objects.
+You can have several LCCimageObject modules in a single pipeline, allowing you to invoke separate imaging jobs for different object classes.
 ![LCCimageObject screenshot average](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ImageObjectModule.png)
+
 `Input object name:`  Specify the name of the CellProfiler object set. The coordinated of each object in the set are added to the CAM list.
-`Name of CAM job:` Specify the name of the job or job pattern (as defined in the Leica software) that should be triggered for the objects in question.
-In many cases, these two options are all that is needed. If you check `Advanced Options` the GUI will give you additional customization options:
+
+`Name of CAM job:` Specify the name of the acquisition job or pattern (as defined in the Leica software) that should be triggered for the objects in question.
+In many cases, these two options are all that is needed. If you check `Advanced Options` the GUI will reveal you additional customization options:
 
 ![LCC imageObject screenshot with advanced options](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/Image_object_module_advanced.png)
 
@@ -98,20 +103,20 @@ In many cases, these two options are all that is needed. If you check `Advanced 
 `send StopWaitingForCAM command:` There are three options, you can (a) send, (b) not send the "stopwait" command or (c) send it after all images have been analysed (postrun).
 The Leica software provides a special job called "WaitForCAM" that can be added to a job pattern. This is useful to synchronize the acquisition of the prescan with the image analysis, that is we can use it to make sure that the low-resolution scans don't run at a speed that CellProfiler can't keep up with. Typically you would choose the option to send the stopwait command so that the CAM scan can start if the object set is not empty or the prescan continues otherwise. However, if you have several `LCCimageObject` modules in the same pipeline you probably want to send the stopwait command only in the last `LCCimageObject` module of the pipeline. The third option is to support a special use case where the images are processed offline. This use case will require additional documentation.
 
-`send startcamjob command:` Sending the startcamjob command will trigger the execution of the jobs in the CAM list. The three different options correspond to the same use cased documented for the `send StopWaitingForCAM command`.   
+`send startcamjob command:` Sending the startcamjob command will trigger the execution of the jobs in the CAM list. The three different options correspond to the same use case documented for the `send StopWaitingForCAM command`.   
 
 `delete existing CAM list:` Chose whether to send a command that will delete all entries from the CAM list before populating it with new entries. In most cases you will want to have this ticked to avoid re-imaging objects that have already been detected during a previous imaging cycle. However, if you use multiple `LCCimageObject` modules in a single pipeline you typically only want this ticked in the first `LCCimageObject` module of the pipeline.
 
-`maximum number of objects:` The module can keep track of how many CAM jobs for a particular object set have been triggered in a specific well. You can limit this number here. A value of -1 indicates that there is no limit.
+`maximum number of objects:` The `LCCimageObject` module can keep track of how many CAM jobs for a particular object set have been triggered in a specific well. By entering a number in this field, you can set an upper limit on the number of objects per well for which an acquisition routine is called. This feature can be used to speed up the imaging for screening projects where a given number of objects will be sufficient to obtain significant statistics for a particular treatment. A value of -1 indicates that there is no limit.
 
-`pixel offset:` you can specify a fixed pixel offset for both the X and Y coordinates. This is useful when invoking acquisition jobs that use a different objective. You can sometimes correct for small displacements between the objectives.
+`pixel offset:` you can specify a fixed pixel offset for both the X and Y coordinates. This is useful for correcting small displacements when invoking acquisition jobs that use a different objective. 
 
 `invert and swap options:` sometimes the stage coordinates are in opposite directions of the image coordinates, or the axes are swapped around. Here, you can both flip any of the axes or swap x,y coordinates to correct for this.
 
-`which measurement ...:` It is recommended to leave this at the default value. The other options are experimental rely on additional modules which are not yet documented.
+`which measurement ...:` It is recommended to leave this at the default value. This feature is still experimental and relies on additional modules which are not yet documented.
 
 
-## Step-By-Step Tutorial
+## Step-by-Step Tutorial
 
 The following sections should guide through the steps to set up a simple experiment that prescans a sample by taking low-resoultion acquisitions at positions on a regular grid throughout the sample.
 Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASAF and Matrix Screener. The GUI on newer versions of Matrix Screener (such as the versions for the SP8) looks very different, but the same concepts apply. You may have to search for the options in different tabs. 
@@ -143,8 +148,8 @@ Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASA
 
 * Depending on your assay format, choose from one of the pre-defined application templates, e.g. a simple regular grid pattern is useful for scanning coverslip of slides, the multiple rectangular grids pattern is useful for multi-well plates. If you have a more complicated layout, choose one of the other pattern types.
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/select_app_crop.png)
-* Once you have selected the type of Matrix screener app you want to use, you can set up your template by clicking on "Setup Template" from the lower tab register.
-Typically you will have to set the number and spacing of fields in x and y directions and additionally the number and spacing of wells for the multiple regular grids pattern. Then, move the stage to the top left corner and press "Learn Start Coordinate". In the screenshot below these settings are shown on the top right. Note that the "Field Gap (Pixel)" and "Field Diameter (Pixel") settings only affect the representation in the GUI and not the physical layout of the pattern.  
+* Once you have selected the type of Matrix Screener application most suited to your experiment, you can set up your template by clicking on "Setup Template" from the lower tab register.
+Typically you will have to set the number and spacing of fields in x and y directions and additionally the number and spacing of wells for the "multiple regular grids" pattern. Then, move the stage to centre the top left corner of your sample over the objective and press "Learn Start Coordinate". In the screenshot below these settings are shown on the top right. Note that the "Field Gap (Pixel)" and "Field Diameter (Pixel)" settings only affect the representation in the GUI and not the physical layout of the pattern.  
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/setup_template_crop.png)
 There are also pre-defined templates for plates/slides of certain manufacturers but it often to set up your own template based on the actual dimensions.  
 
@@ -160,16 +165,16 @@ Activate the CAM server within Matrix screener by ticking the CAM box in the fol
 **AF Job**:
 * Click on "Setup Jobs" from the tab register at the bottom. 
 * By default you should see an "AF Job" and another job. The pre-defined "AF Job" has special significance for synchronising Z-positions and therefore should not be deleted. Set the AF Job parameters (scanner speed, resolution, zoom, laser power, PMT voltage, spectral sliders and Z-search range) such that they work for your sample. Often, a very small image, e.g. 64x64 will be completely sufficient for auto focus.
-* With the AF Job selected move the stage to a position where you can see your sample. Focus on the sample. When focusing the sample.
+* With the AF Job selected move the stage to a position where you can see your sample. Focus the sample.
 * Select "Setup Experiment" from the tab register at the bottom.
-* Press the "Set all Z to zero" button and the right click into an empty area and select "Synchronize all Z positions of all jobs". 
+* Press the "Set all Z to zero" button and then right-click on an empty area and select "Synchronize all Z positions of all jobs" from the context menu. 
 
-Every time you need to manually adjust focus, it is recommended to follow the last three steps in sequence. The reason is that each job in Matrix Screener stores its own settings for the Z drive. To avoid having to manually synchronise the Z-position of each job individually, you can use the "Synchronize all Z position ..." function. This function uses the preexisting "AF Job" as a reference for the Z position. Therefore it is important to do all your manual focus adjustments with the AF Job selected. If you delete the "AF Job" and replace it with a different job with AF functionality you lose your ability to synchronise the Z-drives. In that case it is best to start setting up the jobs again from scratch. Newer Matrix Screener versions seem to allow specifying the job that is used as a Z reference.
+Every time you need to manually adjust focus, it is recommended to follow the last three steps in sequence. The reason is that each job in Matrix Screener stores its own, separate Z drive position. To avoid having to manually synchronise the Z-position of all jobs individually, you can use the "Synchronize all Z position ..." function. This function uses the preexisting "AF Job" as a reference for the Z position. Therefore it is important to perform any focus adjustments with the AF Job selected. If you delete the "AF Job" and replace it with a different job with AF functionality you lose your ability to synchronise the Z-drives. In that case it is best to start setting up the jobs again from scratch. Newer Matrix Screener versions seem to allow specifying the job that is used as a Z reference.
 
-**Prescan pattern:** With the sample in focus, we can now set up a prescan pattern. For this, select the "Setup Jobs" from the tab register. Click on "Add" and select "New Pattern".
+**Prescan pattern:** The next step is to set up a prescan pattern. For this, select the "Setup Jobs" from the tab register. Click on "Add" and select "New Pattern".
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/Insert_Add.png)
 
-Now you should see the "New Pattern" in the list of jobs as well as a new register tab next to the "collective pattern". Rename the pattern, you may want to assign a name such as "prescan". Select the prescan pattern from the register tab. Click on "Add" and select "New Sequential Job". You should now have a sequential imaging job within your prescan pattern. Adjust the imaging parameters as required for your application. Click on "Add" and select "New Wait for CAM job" ("Wait for external command" on some newer systems). This wait for CAM job will show a dialog box and wait until it receives a notification from the LCCimageObject Cellprofiler module or you click on the dialog box. 
+Now you should see a new empty pattern in the list of jobs as well as a new register tab next to the "collective pattern". Rename the pattern, you may want to assign a name such as "prescan". Select the prescan pattern from the register tab. Click on "Add" and select "New Sequential Job". You should now have a sequential imaging job within your prescan pattern. Adjust the imaging parameters as required for your application. Click on "Add" and select "New Wait for CAM job" ("Wait for external command" on some newer systems). This wait for CAM job will show a dialog box and wait until it receives a notification from the LCCimageObject Cellprofiler module or you click on the dialog box. 
 
 Unfortunately, the "Wait for CAM job" option is not available on all versions of Matrix Screener. If your microscope can't be upgraded to a newer version of Matrix Screener, a possible workaround is to select the option "Add" -> "New Pause" and set the pause length to a time that is slightly longer than your CellProfiler image analysis pipeline will require in the worst case.
 
@@ -186,7 +191,7 @@ It is a good idea to save all your work. Select the "Setup Experiment" pattern a
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/load_save.png)
 
 If you want to read your settings again, click on the folder symbol. 
-Be aware that there are also "Load/Save"-icons in the "Setup Jobs" tab, but those will only save individual job settings not the scan layout etc.
+Be aware that there are also "Load/Save"-icons in the "Setup Jobs" tab, but those will only save individual acquisition job settings but not the other acquisition jobs or the scan layout.
 
 ### Assigning jobs, creating a focus map, setting drift compensation points
 
