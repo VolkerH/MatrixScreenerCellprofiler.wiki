@@ -296,4 +296,4 @@ If you followed the steps above and tried everything in the Troubleshooting sect
 # Acknowledgments
 
 We are grateful for many helpful suggestions, bug reports and feature requests from ALMF users and visitors. 
-The CellProfiler team has always been very responsive if we had any questions regarding Module 
+Thanks to the CellProfiler team (in particular Lee) who are always very responsive and helpful with regards to Module support. Thanks also to Frank from Leica Microsystems in Mannheim for support with Matrix Screener.  
