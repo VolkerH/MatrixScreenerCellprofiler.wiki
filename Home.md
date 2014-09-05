@@ -1,6 +1,8 @@
 # LCC Modules for CellProfiler
 Volker Hilsenstein
+
 EMBL Advanced Light Microscopy Facility
+
 Heidelberg, Germany
 
 ## Outline: 
