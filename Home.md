@@ -1,6 +1,3 @@
-# WARNING: (2.Sep 2014) 
-This documentation is currently being written. Expect to see big gaps in the documentation and frequent changes to this page until this Warning is removed. 
-
 # LCC Modules for CellProfiler
 
 ## Outline: 
