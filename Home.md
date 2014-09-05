@@ -196,7 +196,7 @@ Be aware that there are also "Load/Save"-icons in the "Setup Jobs" tab, but thos
 ### Assigning jobs, creating a focus map, setting drift compensation points
 
 **Assign jobs:** It is possible to assign different jobs to each field of the spatial layout that was created with "Setup Template". For online feedback microscopy we typically want to assign the same prescan job to all fields.
-For this select the "Setup Experiment Tab". Click-drag across the scanfields to select them with a rectangular lasso. Then click on the "prescan" pattern listed on the right and click on "Assign Scan Job". Note that autofocus jobs won't show up in the list of jobs that you can assign.
+For this select the "Setup Experiment Tab". Click-drag across the scanfields to highlight them with a rectangular lasso. Then click on the "prescan" pattern listed on the right and click on "Assign Scan Job". Note that autofocus jobs won't show up in the list of jobs that you can assign.
 
 **Creating a focus map:**
 Matrix Screener can create a so-called focus map by running the "AF Job" at several positions of the scan pattern.
@@ -246,12 +246,12 @@ If you followed the steps above, everything should be in place to start the expe
 
 1. Start the CellProfiler pipeline by clicking on the `Analyze images` button in the bottom right corner. The `LCConnect` module will set up a connection to the CAM server, this only happens on the first cycle of the pipeline, the network connection will remain open for successive image cycles. 
 The `LCCwaitForImage` should now be waiting for notifications about new images from the CAM server. As the module remains in a loop until it receives a notification, the CellProfiler GUI may become unresponsive.
-2. Start the Matrix Screener scan by pressing the play button (right arrow)in the Setup Experiment tab register:
-3. Matrix Screener should now be taking a prescan image (after running a drift compensation if selected) and then show a dialog window that it is Waiting for a CAM notification. 
-4. As soon as the prescan image has been captured and saved, the `LLCwaitForImage` module should have received a notification and loaded the image. It will automatically progress to the `IdentifyObjectsManually` module.
-5. In the `IdentifyObjectsManually` module you will see the prescan image (it may be rotated as CellProfiler and MatrixScreener do not use the same axes directions). You can use the mouse to drag outlines around one or several objects of interest. Click the button when you're finished. In a "real" experiment, you will typically replace the `IdentifyObjectsManually` module with a series of CellProfiler modules that can segment and classify the objects automatically. Nevertheless, using  `IdentifyObjectsManually` is often a useful first step for testing and debugging the overall workflow before spending effort on the image analysis/classification.
+2. Start the Matrix Screener scan by pressing the play button (right arrow) in the Setup Experiment tab register:
+3. Matrix Screener should now be taking a prescan image (after running a drift compensation if selected) and then show a dialog window "Waiting for a CAM notification". 
+4. As soon as the prescan image has been captured and saved, the `LLCwaitForImage` module should have received a notification and loaded the image. The pipeline will progress to the `IdentifyObjectsManually` module.
+5. In the `IdentifyObjectsManually` module you will see the prescan image (it may be rotated as CellProfiler and MatrixScreener do not use the same axis directions). You can use the mouse to draw outlines around one or several objects of interest. Click the OK button when you're finished. In a "real" experiment, you will typically replace the `IdentifyObjectsManually` module with a series of CellProfiler modules that can segment and classify the objects automatically, see ["Automating the image analysis"](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#automating-the-image-analysis) for an introduction. Nevertheless, using  `IdentifyObjectsManually` is often a useful first step for testing and debugging the overall workflow before spending effort on the image analysis/classification.
 6. The `LCCImageObject` module should now be starting the high-resolution scan pattern for each of the objects you identified.
-7. When Matrix Screener has finished with the prescan, you can press CellProfiler's Stop button. Note that the pipeline may not stop immediately as the GUI can be unresponsive for several tens of seconds when listening for notifications. 
+7. When Matrix Screener has finished with the prescan, you can press CellProfiler's Stop button. Note that the pipeline may not stop immediately as the GUI can be unresponsive for several tens of seconds while waiting for notifications. 
 
 Note: if you want to start another run and experience problems, it is recommended to close and restart CellProfiler as there are sometimes problems with the socket object in the `LCConnect` module that handles the network communication. 
 
@@ -260,19 +260,19 @@ Note: if you want to start another run and experience problems, it is recommende
 **Tools**
 There are two important tools for debugging problems with the `LCC...`-module suite.
 
-1. LeiCAMTester: This is a windows program that can listen to the communication from the CAM server. If you don't have LeiCAMTester you can also use the telnet program from the commandline (should be available on most operating systems). Type `telnet 127.0.0.1 8895` on the commandline of your operating system. Replace `127.0.0.1` with the IP address of the computer running the CAM server unless you run `telnet` on the same computer.
+1. LeiCAMTester: This is a windows program that can listen to the communication from the CAM server. If you don't have LeiCAMTester you can also use the telnet program from the command line (should be available on most operating systems). Type `telnet 127.0.0.1 8895` on the command line of your operating system. Replace `127.0.0.1` with the IP address of the computer running the CAM server unless you run `telnet` on the same computer.
 
 2. CellProfiler console output: If you start CellProfiler on Windows, it opens a console (cmd.exe) window in the background. There, you should see diagnostic output and error messages from CellProfiler and its modules. The `LCC...`-Modules are particularly chatty and you should see information about new images, timeouts etc. You don't have to understand all of these but some of these messages may help you to solve problems.
 
 **Common problems**
 
-* CellProfiler doesn't show the `LCC...` modules: Did you set the plugin path correctly? Have you restarted CellProfiler for the new plugins path setting to take effect? Did you copy all the necessary `.py` files from the github repository into your plugins folder?
-* Cellprofiler produces an error message and stops the analysis run after you press "Analyze images": test your network settings. Did you set the correct IP address? Are the machine running Cellprofiler and the Machine running Matrix Screener on the same network and can they talk to each other? Try to ping the microscope computer machine.
-Did you tick the CAM box in Matrix Screener to activate the server?
-* CellProfiler remains in an endless loop, even when prescan images appear: Did you set the job number correctly?
-* CellProfiler stops with an error message after the first prescan image: Check whether you specified the correct folder in both Matrix Screener and the `LCConnect` module. It must be the identical folder, but the paths may differ on the two different machines. If the folder is correct, but you still receive an error message when the first image comes in, try restarting CellProfiler.
-* CellProfiler receives the image correctly, but nothing happens when `LCCimageObject` is called: check whether you entered the correct name for the high resolution job. Display the advanced options and check whether the options `Send 'stopwait' command` and `send start CAM job` are set.
-* CellProfiler starts a high resolution job for each object, but the jobs are not centred on the object: Your stage and image coordinate systems may be inconsistent. In `LCCimageObject` under `advanced options` try different combinations of inverting and/or swapping coordinate axes. For this it is often useful to call a job that has the same settings as your prescan job, in partiuclar the same zoom factor. This makes it very easy to see whether the stage moved in the opposite direction (i.e. moving the object of interest further away from the centre) or along the wrong axis.
+* _CellProfiler doesn't show the `LCC...` modules:_ Did you set the plugin path correctly? Have you restarted CellProfiler for the new plugins path setting to take effect? Did you copy all the necessary `.py` files from the github repository into your plugins folder?
+* _Cellprofiler produces an error message and stops the analysis run after you press "Analyze images":_ test your network settings. Did you set the correct IP address? Are the machine running Cellprofiler and the Machine running Matrix Screener on the same network and can they talk to each other? Try to ping the microscope computer.
+Also check whether you ticked the CAM box in Matrix Screener to activate the server?
+* _CellProfiler remains in an endless loop, even when prescan images appear:_ Did you set the job number correctly?
+* _CellProfiler stops with an error message after the first prescan image:_ Check whether you specified the correct folder in both Matrix Screener and the `LCConnect` module. It must be the identical folder, but the paths may differ on the two machines. If the folder is correct, but you still receive an error message after acquiring the first image, try restarting CellProfiler.
+* _CellProfiler receives the image correctly, but nothing happens when `LCCimageObject` is called:_ check whether you entered the correct name for the high resolution job. Display the advanced options and check whether the options `Send 'stopwait' command` and `send start CAM job` are set.
+* _CellProfiler starts a high resolution job for each object, but the jobs are not centred on the object:_ Your stage and image coordinate systems may be inconsistent. In `LCCimageObject` under `advanced options` try different combinations of inverting and/or swapping coordinate axes. For this it is useful to call a job that has the same settings as your prescan job, in partiuclar the same zoom factor. This makes it easy to see whether the stage moved in the opposite direction (i.e. moving the object of interest further away from the centre) or along the wrong axis.
 
 ## Automating the image analysis
 
@@ -293,15 +293,17 @@ CellProfiler has an interface to the interactive machine learning program [ilast
 
 ### Interfacing to ImageJ/Fiji
 
-CellProfiler comes with a module called `RunImageJ` that will invoke an ImageJ macro on your images. Thus, if you have an existing ImageJ macro that can find your objects of interest, you can simply use it and use CellProfiler with the LCC-Modules as the framework to talk to your microscope.
+CellProfiler comes with a module called `RunImageJ` that will invoke an ImageJ macro on your images. Thus, if you have an existing ImageJ macro that can find your objects of interest, you can use it for that purpose. CellProfiler with the LCC-Modules can provide the framework to talk to your microscope and run the macro.
 
 # Disclaimer
 Use this software at your own risk. We take no responsibility for broken coverslips, samples or microscope components. 
 
 # Support 
-Please do not direct questions relating to these modules to the CellProfiler team or Leica Microsystems because the LCC-Modules are developed independently. 
 
 If you followed the steps above and tried everything in the Troubleshooting section but you still can't get the modules to work, feel free to contact `volker dot hilsenstein at embl dot de`. You can also visit the Advanced Light Microscopy Facility at EMBL and get an introduction, see [the ALMF webpage for details.](http://www.embl.de/services/core_facilities/almf/visiting-the-almf/). 
+
+Please do not direct questions relating to these modules to the CellProfiler team or Leica Microsystems because the LCC-Modules are developed at EMBL ALMF. 
+
 
 # Acknowledgments
 
