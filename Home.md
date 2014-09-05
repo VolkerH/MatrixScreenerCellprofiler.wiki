@@ -290,7 +290,9 @@ Use this software at your own risk. We take no responsibility for broken coversl
 # Support 
 Please do not direct questions relating to these modules to the CellProfiler team or Leica Microsystems because the LCC-Modules are developed independently. 
 
-If you followed the steps above and tried everything in the Troubleshooting section but you still can't get the modules to work, feel free to contact `volker dot hilsenstein at embl dot de`. If you still can't get it to work, you can also visit the Advanced Light Microscopy Facility at EMBL and get an introduction, see [the ALMF webpage for details.](http://www.embl.de/services/core_facilities/almf/visiting-the-almf/). 
-
+If you followed the steps above and tried everything in the Troubleshooting section but you still can't get the modules to work, feel free to contact `volker dot hilsenstein at embl dot de`. You can also visit the Advanced Light Microscopy Facility at EMBL and get an introduction, see [the ALMF webpage for details.](http://www.embl.de/services/core_facilities/almf/visiting-the-almf/). 
 
 # Acknowledgments
+
+We are grateful for many helpful suggestions, bug reports and feature requests from ALMF users and visitors. 
+The CellProfiler team has always been very responsive if we had any questions regarding Module 
