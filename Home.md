@@ -1,5 +1,5 @@
 # LCC Modules for CellProfiler
-
+Volker Hilsenstein, EMBL Advanced Light Microscopy Facility
 ## Outline: 
 * [Background: Creating an online feedback loop between image analysis and confocal microscopy](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#background-creating-an-online-feedback-loop-between-image-analysis-and-confocal-microscopy)
 * [Application scenarios](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#application-scenarios) 
