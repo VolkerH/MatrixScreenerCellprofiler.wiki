@@ -266,14 +266,34 @@ Did you tick the CAM box in Matrix Screener to activate the server?
 * CellProfiler receives the image correctly, but nothing happens when `LCCimageObject` is called: check whether you entered the correct name for the high resolution job. Display the advanced options and check whether the options `Send 'stopwait' command` and `send start CAM job` are set.
 * CellProfiler starts a high resolution job for each object, but the jobs are not centred on the object: Your stage and image coordinate systems may be inconsistent. In `LCCimageObject` under `advanced options` try different combinations of inverting and/or swapping coordinate axes. For this it is often useful to call a job that has the same settings as your prescan job, in partiuclar the same zoom factor. This makes it very easy to see whether the stage moved in the opposite direction (i.e. moving the object of interest further away from the centre) or along the wrong axis.
 
-Test network settings. 
+## Automating the image analysis
 
-Check shared folder name. 
+Without going into details of how to set up a pipeline, this section will give you some examples of what you can do  with CellProfiler to find your objects of interest automatically.
 
-Check stage direction. 
+### Typical pipeline
+A typical image analysis pipeline will start with the `IdentifyPrimaryObjects` module. This module gives you a number of different thresholding/segmentation algorithms to choose from. If you're doing cell biology this will usually be the function to use if you want to detect a marker for the cell nucleus.
 
+If you have a second channel, you will typically want to use the `IdentifySecondaryObjects` module. This module uses the primary objects as seed points and you can choose among several algorithms to expand the region. In cell imaging, you would use this to find the cytoplasm using the nuclei as seeds.
 
+Once you have segmented your objects, you can use the `MeasureObjectSizeShape` and `MeasureObjectIntensity` modules to measure a number of features of your objects in one or several channels. You can then filter based on these measurements using one or multiple instances of the `FilterObjects` module. 
+
+In our experience, the majority of application scenarios can be automated following the steps outlined above.
+
+###  Interfacting to ilastik
+
+CellProfiler has an interface to the interactive machine learning program [ilastik](http://ilastik.org). Ilastik lets you assign different classes to different regions in your image interactively by drawing on the image. It will then train a classifier that can make predictions about class probabilities for each pixel for new images. You can apply such an ilastik classifier in CellProfiler using the `ClassifyPixels` module. This is often useful for difficult segmentation problems or to discriminate between object classes that differ in the texture while having similar shape and brightness.
+
+### Interfacing to ImageJ/Fiji
+
+CellProfiler comes with a module called `RunImageJ` that will invoke an ImageJ macro on your images. Thus, if you have an existing ImageJ macro that can find your objects of interest, you can simply use it and use CellProfiler with the LCC-Modules as the framework to talk to your microscope.
 
 # Disclaimer
+Use this software at your own risk. We take no responsibility for broken coverslips, samples or microscope components. 
+
+# Support 
+Please do not direct questions relating to these modules to the CellProfiler team or Leica Microsystems because the LCC-Modules are developed independently. 
+
+If you followed the steps above and tried everything in the Troubleshooting section but you still can't get the modules to work, feel free to contact `volker dot hilsenstein at embl dot de`. If you still can't get it to work, you can also visit the Advanced Light Microscopy Facility at EMBL and get an introduction, see [the ALMF webpage for details.](http://www.embl.de/services/core_facilities/almf/visiting-the-almf/). 
+
 
 # Acknowledgments
