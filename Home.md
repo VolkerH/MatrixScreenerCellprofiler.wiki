@@ -6,7 +6,7 @@
 * [Getting Started](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#getting-started)
 * [Module Overview](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#module-overview)
 * [Step-by-Step Tutorial](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#step-by-step-tutorial)
-
+* [Automating the image Analysis](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#automating-the-image-analysis)
 ## Background: Creating an online feedback loop between image analysis and confocal microscopy
 
 The LCC modules for Cellprofiler enable you to create an online feedback loop between a Leica microscope running [HCS-A software](http://www.leica-microsystems.com/products/confocal-microscopes/details/product/leica-hcs-a-2/) (we will call this Matrix Screener and/or CAM server in the remainder of this document) and the batch image analysis package [CellProfiler](http://cellprofiler.org/).
@@ -113,7 +113,7 @@ Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASA
 ### Overview
 * [Starting Matrix Screener and launching auto-export]( https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#starting-matrix-screener-and-launching-auto-export)
 * [Setting up a spatial layout](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-a-spatial-layout)
-* [Enable CAM server](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#enable-cam-server)
+* [Activate CAM server](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#activate-cam-server)
 * [Setting up AF, Prescan job, and Hires Pattern](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-af-prescan-job-and-hires-pattern)
 * [Assigning jobs, creating a focus map, setting drift compensation points](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#assigning-jobs-creating-a-focus-map-setting-drift-compensation-points)
 * [Figuring out the job number](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#figuring-out-the-job-number)
@@ -143,7 +143,7 @@ Typically you will have to set the number and spacing of fields in x and y direc
 There are also pre-defined templates for plates/slides of certain manufacturers but it often to set up your own template based on the actual dimensions.  
 
 
-### Enable CAM Server
+### Activate CAM Server
 
 Activate the CAM server within Matrix screener by ticking the CAM box in the following dialog of the "Setup Experiment" tab register:
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/checkboxCAM.png)
