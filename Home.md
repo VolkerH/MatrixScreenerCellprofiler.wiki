@@ -186,12 +186,12 @@ Unfortunately, the "Wait for CAM job" option is not available on all versions of
 For simplicity we call these  "Hires" jobs  as the common application scenario is to image objects of interest with higher resolution (in X,Y,Z, nr of channels etc.). However, you can also create jobs for tasks such as bleaching, photoconverting or FRAPing your sample.
 
 From the collecting pattern, press "Add" and select "New Pattern". Give the new Pattern a meaningful name. 
-Within the pattern, add one or several jobs for acquiring your sample. If your Hires acquisition procedure can be placed in a single job you don't need to create a pattern. However, having the job in a pattern allows for greater flexibility later. For example you may want to insert a custom focus job that will focus on the part of the sample that you're zooming in on.
+Within the pattern, add one or several jobs for acquiring your sample. If your hires acquisition procedure can be placed in a single job you don't need to create a pattern. However, having the job in a pattern allows for greater flexibility later. For example you may want to insert a custom focus job that will focus on the part of the sample that you're zooming in on.
 You can apply several hires pattern and call different patterns for different kinds of objects (assuming your image analysis pipeline can discriminate between the different kinds).
 
-Once you have set up your prescan and hires patterns, select the AF Job, ensure the sample is in focus and then re-apply the "Set Z to zero" and "Synchronize all z positions ..." steps outlined below. This should ensure that there is no focus offset between your different jobs/patterns.
+Once you have set up your prescan and hires patterns, select the AF Job, ensure the sample is in focus and then re-apply the "Set Z to zero" and "Synchronize all z positions ..." steps outlined above. This should ensure that there is no focus offset between your different jobs/patterns.
 
-It is a good idea to save all your work. Select the "Setup Experiment" pattern and click on the floppy disk (an obsolote type of storage media) symbol. 
+Once you have set up all jobs, it is a good idea to save your work. Select the "Setup Experiment" pattern and click on the floppy disk symbol. 
 
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/load_save.png)
 
@@ -200,24 +200,23 @@ Be aware that there are also "Load/Save"-icons in the "Setup Jobs" tab, but thos
 
 ### Assigning jobs, creating a focus map, setting drift compensation points
 
-**Assign jobs:** It is possible to assign different jobs to each field of the spatial layout that was created with "Setup Template". For online feedback microscopy we typically want to assign the same prescan job to all fields.
+**Assign jobs:** It is possible to assign different jobs to each field of the spatial layout previously created with "Setup Template". In most cases we want to assign the same prescan job to all fields.
 For this select the "Setup Experiment Tab". Click-drag across the scanfields to highlight them with a rectangular lasso. Then click on the "prescan" pattern listed on the right and click on "Assign Scan Job". Note that autofocus jobs won't show up in the list of jobs that you can assign.
 
 **Creating a focus map:**
 Matrix Screener can create a so-called focus map by running the "AF Job" at several positions of the scan pattern.
-It records the different focus Z positions at the different locations and interpolates the results for the positions
-in between. The idea is to capture the topology of samples that are not flat or are not mounted perfectly level in the stage insert. You can start the focus scan by pressing on the matrix symbol to the left of the start button.
+It records the different focus Z positions at a number of positions (the exact positions can be configured) and interpolates the results for the remaining positions. The idea is to capture the topology of samples that are not flat or are not mounted perfectly level in the stage insert. You can start the focus scan by pressing on the matrix symbol to the left of the start button.
 
 ![](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/startfocus_scan.png)
 
 Once the focus map has been created, the Z-positions during the actual scan will be relative to the focus map at each position.
 
-**Drift compensation points:** If the stage Z drive drifts during the acquisition, the focus map will no longer be accurate. Therefore you can assign drift compensation points to the scan fields. At a drift compensation point the AF Job will be triggered. If the focus has moved the focus map will be adjusted for all positions. 
+**Drift compensation points:** If the stage Z drive drifts during the acquisition, the focus map will no longer be accurate. Therefore you can assign drift compensation points to the scan fields. At a drift compensation point the AF Job will be triggered. If the position of best focus has shifted, the focus map will be adjusted for all positions. 
 
 ### Figuring out the job number
 
-The CellProfiler pipeline is intended to analyze images from the prescan job. However, the `LCCwaitForImage` module receives all notifications from the CAM server, including those for auto focus, drift compensation jobs and CAM jobs. The CellProfiler module needs to be told for which images to analyse and which to ignore. 
-The only reliable way to do this in all MatrixScreener versions is by the job number of the images. Unfortunately, this job number is assigned internally in the software and it is not visible anywhere in the Matrix Screener GUI. There are two ways to figure out the job number. Both rely on looking at the filename of the captured images. Assign your prescan job to the scan fields and start the scan using the "play" button.
+The CellProfiler pipeline is intended to analyze images from the prescan job. However, the `LCCwaitForImage` module receives all notifications from the CAM server, including those for auto focus, drift compensation jobs and CAM jobs. Therefore, `LCCwaitForImage` needs to be told for which images to analyse and which to ignore. 
+The only reliable way to do this in all MatrixScreener versions is via the job number of the images. Unfortunately, this job number is assigned internally in the software and it is not visible anywhere in the Matrix Screener GUI. There are two ways to figure out the job number. Both rely on looking at the filename of the captured images. Assign your prescan job to the scan fields and start the scan using the "play" button.
 Now you can either look in the media path folder and find an image captured by the prescan job. The filename will look something like this:
 
 `.../Subfolder/experiment--2014_07_29_12_52_06/slide--S00/chamber--U00--V00/field--X01--Y00/image--L0000--S00--U00--V00--J25--E00--O01--X01--Y00--T0000--Z00--C01.ome.tif`
