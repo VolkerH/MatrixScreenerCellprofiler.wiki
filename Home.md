@@ -6,7 +6,7 @@ EMBL Advanced Light Microscopy Facility
 Heidelberg, Germany
 
 ## Outline: 
-* [Background: Creating an online feedback loop between image analysis and confocal microscopy](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#background-creating-an-online-feedback-loop-between-image-analysis-and-confocal-microscopes)
+* [Background: Creating an online feedback loop between image analysis and confocal microscopes](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#background-creating-an-online-feedback-loop-between-image-analysis-and-confocal-microscopes)
 * [Application scenarios](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#application-scenarios) 
 * [Getting Started](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#getting-started)
 * [Module Overview](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#module-overview)
