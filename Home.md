@@ -52,9 +52,9 @@ In particular, we have seen some missing functions on older versions of the Matr
 ### Download and Install
 
 * You can find the latest version of the LCC modules [on github in repository MatrixScreenerCellprofiler](https://github.com/VolkerH/MatrixScreenerCellprofiler). If you know how to use git you can clone the repository, otherwise look for the "Download ZIP" button (at the time of this writing it can be found on the right hand side of the page).
-* place all the .py files into a folder, e.g. named LCCModules
+* copy all the `.py` files from the archive into a folder, e.g. named LCCModules
 * start CellProfiler 2.0.11710
-* in CellProfiler under "Preferences" find the setting "CellProfiler plugins directory" and point it to the folder with your LCC module .py files, e.g. "LCCModules" as in the example above.
+* in CellProfiler under "Preferences" find the setting "CellProfiler plugins directory" and point it to the folder with your LCC module `.py` files, e.g. "LCCModules" as in the example above.
 * quit CellProfiler and restart. When you add new modules to a pipeline you should see a new module group "MicroscopeAutomation" now.
 
 ## Module overview
