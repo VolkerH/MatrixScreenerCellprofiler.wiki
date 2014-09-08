@@ -6,14 +6,14 @@ EMBL Advanced Light Microscopy Facility
 Heidelberg, Germany
 
 ## Outline: 
-* [Background: Creating an online feedback loop between image analysis and confocal microscopy](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#background-creating-an-online-feedback-loop-between-image-analysis-and-confocal-microscopy)
+* [Background: Creating an online feedback loop between image analysis and confocal microscopy](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#background-creating-an-online-feedback-loop-between-image-analysis-and-confocal-microscopes)
 * [Application scenarios](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#application-scenarios) 
 * [Getting Started](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#getting-started)
 * [Module Overview](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#module-overview)
 * [Step-by-Step Tutorial](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#step-by-step-tutorial)
 * [Automating the image analysis](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#automating-the-image-analysis)
 
-## Background: Creating an online feedback loop between image analysis and confocal microscopy
+## Background: Creating an online feedback loop between image analysis and confocal microscopes
 
 The LCC modules for Cellprofiler enable you to create an online feedback loop between a Leica microscope running [HCS-A software](http://www.leica-microsystems.com/products/confocal-microscopes/details/product/leica-hcs-a-2/) (we will call this Matrix Screener and/or CAM server in the remainder of this document) and the batch image analysis package [CellProfiler](http://cellprofiler.org/).
 
@@ -30,7 +30,7 @@ Note that the modules have undergone some minor changes since the book chapter w
 Most application scenarios at our facility can more or less be summarized as finding a rare (either in time or space) event and launching a complex acquisition pattern.
 Here are some examples.
 
-* Finding samples that are sparsely distributed on a coverslip and image them at high magnification. If you don't need oil immersion you can scan the coverslip with a log magnification objective e.g. (5x or 10x), segment the overview images to find the objects of interest and launch a different job with higher confocal zoom setting or a higher magnification objective to capture a Z-stack with multiple channels. 
+* Finding samples that are sparsely distributed on a coverslip and image them at high magnification. If you don't need oil immersion you can scan the coverslip with a low magnification objective e.g. (5x or 10x), segment the overview images to find the objects of interest and launch a different job with higher confocal zoom setting or a higher magnification objective to capture a Z-stack with multiple channels. 
 * Run a multi-position time lapse experiment, e.g. capture images of cells expressing a nuclear marker every 5 minutes. Using an image analysis pipeline that can recognise cells entering mitosis, start a high-resolution time-lapse acquisition to follow an individual cells through mitosis. 
 * Scan a mixed population sample for certain phenotype in order to selectively photo-manipulate (e.g. FRAP or photoconvert) cells of this phenotype. 
 
