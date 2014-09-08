@@ -132,8 +132,8 @@ Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASA
 * [Setting up AF, Prescan job, and Hires Pattern](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-af-prescan-job-and-hires-pattern)
 * [Assigning jobs, creating a focus map, setting drift compensation points](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#assigning-jobs-creating-a-focus-map-setting-drift-compensation-points)
 * [Figuring out the job number](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#figuring-out-the-job-number)
-* [Setting up your Cellprofiler pipeline](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-your-cellprofiler-pipeline)
-* [Starting your experiment](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#starting-your-experiment)
+* [Setting up a CellProfiler pipeline](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#setting-up-a-cellprofiler-pipeline)
+* [Starting an experiment](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#starting-an-experiment)
 * [Troubleshooting](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#troubleshooting)
 
 
@@ -225,7 +225,7 @@ look for the `--Jnn--` part of the filename, where `nn` stands for the job numbe
  
 The second option to find the job number is to launch the program LeiCAMTester.exe that you may have received with your copy of Matrix Screener. LeiCAMTester will show you all notifications from the CAM server. You should see a notification including the file path when you run a scan with the prescan job. Look for the `--J` in the filename.
 
-### Setting up your Cellprofiler pipeline
+### Setting up a CellProfiler pipeline
 
 Once you have set up everything in MatrixScreener, it is time to set up your CellProfiler pipeline.
 We assume that you have a basic understanding of image analysis and CellProfiler (you can look at tutorials and sample pipelines on the CellProfiler homepage if you need an introduction).
@@ -244,7 +244,7 @@ Tick the `Flush pending messages` checkbox. Set `Output image name` to a meaning
 * In the `IdentifyObjectsManually` mmdule, under input image select the name that you assigned to the image in the `LCCwaitForImage` above, e.g. "prescan". Put in a meaningful name in the `Name the objects to be identified` dialog.
 * In the `LCCImageObject` module, select the object name that you assigned in `IdentifyObjectsManually`. In the `Name of CAM job` field enter the name of the acquisition job or pattern that you want to execute for each object.
 
-### Starting your experiment
+### Starting an experiment
 
 If you followed the steps above, everything should be in place to start the experiment.
 
