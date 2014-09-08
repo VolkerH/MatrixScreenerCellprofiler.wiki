@@ -23,7 +23,7 @@ You can find an overview of this feedback loop concept with selected examples in
 C.Tischer, V.Hilsenstein, K.Hanson, R.Pepperkok, _Adaptive Fluorescence Microscopy by Online Feedback Image Analysis_, in _Quantitative Imaging in Cell Biology_, Methods Cell Biol. 2014;123:489-503. doi: 10.1016/B978-0-12-420138-5.00026-4. 
 [Full text link - will only work if you have a subscription to Elsevier](http://www.sciencedirect.com/science/article/pii/B9780124201385000264).
 
-Note that the modules have undergone some minor changes since the book chapter was written, the naming is slightly different and the connection settings that were previously included in both modules have been moved to a third module.
+Note that the modules have undergone some minor changes since the book chapter was written, in particular the naming is slightly different and the connection settings that were previously included in both modules have been moved to a separate, third module.
 
 ## Application scenarios
 
