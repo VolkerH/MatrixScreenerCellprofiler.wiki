@@ -227,9 +227,9 @@ The second option to find the job number is to launch the program LeiCAMTester.e
 
 ### Setting up a CellProfiler pipeline
 
-Once you have set up everything in MatrixScreener, it is time to set up your CellProfiler pipeline.
-We assume that you have a basic understanding of image analysis and CellProfiler (you can look at tutorials and sample pipelines on the CellProfiler homepage if you need an introduction).
-Therefore the image analysis steps for segmenting and classifying your objects of interest automatically will not be covered in this tutorial. Also, these steps are likely to be slightly different for each application.
+Once you have configured everything in MatrixScreener, it is time to set up your CellProfiler pipeline.
+We assume that you have a basic understanding of image analysis and CellProfiler.
+Therefore the image analysis steps for segmenting and classifying your objects of interest automatically will not be covered in this tutorial. Also, these steps are likely to differ for each application.
 Instead, we will rely on the CellProfiler module `IdentifyObjectsManually` which lets you draw around the objects of interest with the mouse.
 
 Set up the following pipeline:
