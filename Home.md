@@ -84,28 +84,31 @@ The `LCCwaitForImage` module has the following options:
 
 `Output Image Name:` provide the name with which CellProfiler can identify the image in the downstream pipeline modules.
 
-`Read additional channel:` you can tick this to reveal options for reading additional input channels.
+`Read additional channel:` you can tick this box to reveal options for reading additional input channels.
 
-`Z-Stack handling:` this gives you the option to create projections of Z-stacks on the fly. Only the projection image will be available downstream in the pipeline, the individual slices are not kept.
+`Z-Stack handling:` this option allows for reading Z-stacks as projections. The projection is created on the fly and only the projection image is passed to the downstream pipeline while the individual slices are discarded.
 
 **LCCimageObject** The LCCimageObject module sends the coordinates of objects identified with the Cellprofiler pipeline to the microscope and invokes an acquisition job/pattern on the microscope for each of these objects.
-You can have several LCCimageObject modules in a single pipeline, allowing you to invoke separate imaging jobs for different object classes.
+You can add several LCCimageObject module instances to a pipeline, allowing you to invoke separate imaging jobs for different object classes.
 ![LCCimageObject screenshot average](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/ImageObjectModule.png)
 
-`Input object name:`  Specify the name of the CellProfiler object set. The coordinated of each object in the set are added to the CAM list.
+`Input object name:`  Specify the name of the CellProfiler object set. The centre coordinates of each object in the set are added to the CAM list.
 
 `Name of CAM job:` Specify the name of the acquisition job or pattern (as defined in the Leica software) that should be triggered for the objects in question.
-In many cases, these two options are all that is needed. If you check `Advanced Options` the GUI will reveal you additional customization options:
+In many cases, setting these two options is all that is required. For more complicated cases, check the `Advanced Options` box and the GUI will reveal additional options:
 
 ![LCC imageObject screenshot with advanced options](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/Image_object_module_advanced.png)
 
 
-`send StopWaitingForCAM command:` There are three options, you can (a) send, (b) not send the "stopwait" command or (c) send it after all images have been analysed (postrun).
-The Leica software provides a special job called "WaitForCAM" that can be added to a job pattern. This is useful to synchronize the acquisition of the prescan with the image analysis, that is we can use it to make sure that the low-resolution scans don't run at a speed that CellProfiler can't keep up with. Typically you would choose the option to send the stopwait command so that the CAM scan can start if the object set is not empty or the prescan continues otherwise. However, if you have several `LCCimageObject` modules in the same pipeline you probably want to send the stopwait command only in the last `LCCimageObject` module of the pipeline. The third option is to support a special use case where the images are processed offline. This use case will require additional documentation.
+`send StopWaitingForCAM command:` There are three options, you can 
+* send the "stopwait" command, 
+* not send the "stopwait" command, or
+* send the "stopwait" command after all images have been analysed (postrun).
+Matrix Screener provides a special job called "WaitForCAM" that can be added to a job pattern. This "WaitForCAM" job will halt the matrix scan until notified by a "stopwait" command.  This feature can be used to synchronize the acquisition of the prescan with the image analysis. In other words, with "WaitForCAM" job we can make sure that the low-resolution scan doesn't run faster than CellProfiler can't keep up with. Typically you would choose the option to send the stopwait command. However, if you have several `LCCimageObject` modules in the same pipeline you probably want to send the stopwait command only in the last `LCCimageObject` module of the pipeline. The third option is to support a special use case where the images are processed offline. This use case is currently not documented.
 
-`send startcamjob command:` Sending the startcamjob command will trigger the execution of the jobs in the CAM list. The three different options correspond to the same use case documented for the `send StopWaitingForCAM command`.   
+`send startcamjob command:` Sending the startcamjob command will trigger the execution of the jobs in the CAM list. The three different options correspond to the same use cases documented above for the `send StopWaitingForCAM command`.   
 
-`delete existing CAM list:` Chose whether to send a command that will delete all entries from the CAM list before populating it with new entries. In most cases you will want to have this ticked to avoid re-imaging objects that have already been detected during a previous imaging cycle. However, if you use multiple `LCCimageObject` modules in a single pipeline you typically only want this ticked in the first `LCCimageObject` module of the pipeline.
+`delete existing CAM list:` Choose whether to send a command that will delete all entries from the CAM list before populating it with new entries. In most cases you will want to have this ticked to avoid re-imaging objects that have already been detected during a previous imaging cycle. However, if you use multiple `LCCimageObject` modules in a single pipeline you typically only want this ticked in the first `LCCimageObject` module of the pipeline.
 
 `maximum number of objects:` The `LCCimageObject` module can keep track of how many CAM jobs for a particular object set have been triggered in a specific well. By entering a number in this field, you can set an upper limit on the number of objects per well for which an acquisition routine is called. This feature can be used to speed up the imaging for screening projects where a given number of objects will be sufficient to obtain significant statistics for a particular treatment. A value of -1 indicates that there is no limit.
 
@@ -118,8 +121,8 @@ The Leica software provides a special job called "WaitForCAM" that can be added 
 
 ## Step-by-Step Tutorial
 
-The following sections should guide through the steps to set up a simple experiment that prescans a sample by taking low-resoultion acquisitions at positions on a regular grid throughout the sample.
-Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASAF and Matrix Screener. The GUI on newer versions of Matrix Screener (such as the versions for the SP8) looks very different, but the same concepts apply. You may have to search for the options in different tabs. 
+The following sections should guide you through the steps to set up a simple experiment that pre-scans a sample by acquiring low-resoultion images at positions on a regular grid throughout the sample.
+Note that the screenshots are taken on a Leica SP5 runnning version TODO of LASAF and Matrix Screener. The GUI on newer versions of Matrix Screener (such as the versions for the SP8) looks different and you may have to search for the options in different tabs, but the same concepts apply. 
 
 ### Overview
 * [Starting Matrix Screener and launching auto-export]( https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#starting-matrix-screener-and-launching-auto-export)
