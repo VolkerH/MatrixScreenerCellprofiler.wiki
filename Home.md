@@ -30,8 +30,8 @@ Note that the modules have undergone some minor changes since the book chapter w
 Most application scenarios at our facility can more or less be summarized as finding a rare (either in time or space) event and launching a complex acquisition pattern.
 Here are some examples.
 
-* Finding samples that are sparsely distributed on a coverslip and image them at high magnification. If you don't need oil immersion you can scan the coverslip with a low magnification objective e.g. (5x or 10x), segment the overview images to find the objects of interest and launch a different job with higher confocal zoom setting or a higher magnification objective to capture a Z-stack with multiple channels. 
-* Run a multi-position time lapse experiment, e.g. capture images of cells expressing a nuclear marker every 5 minutes. Using an image analysis pipeline that can recognise cells entering mitosis, start a high-resolution time-lapse acquisition to follow an individual cells through mitosis. 
+* Finding samples that are sparsely distributed on a coverslip and image them at high magnification. If you don't need oil immersion you can scan the coverslip with a low magnification objective e.g. (5x or 10x) or low confocal zoom, segment the overview images to find the objects of interest and launch a different job with higher confocal zoom setting or a higher magnification objective to capture a Z-stack with multiple channels. 
+* Run a multi-position time lapse experiment, e.g. capture images of live cells expressing a nuclear marker every 5 minutes. Using an image analysis pipeline that can recognise cells entering mitosis, start a high-resolution time-lapse acquisition to follow individual cells through mitosis. 
 * Scan a mixed population sample for certain phenotype in order to selectively photo-manipulate (e.g. FRAP or photoconvert) cells of this phenotype. 
 
 ## Getting Started
@@ -41,17 +41,17 @@ Here are some examples.
 **Microscope:** You will need a Leica microscope that is capable of running the Leica Matrix Screener software/CAM server. You will also have to have the Matrix Screener software with CAM server installed. There are several different microsope hardware platforms and several versions/subversions of the Matrix Screener software, each with slightly different functionality. At the EMBL Advanced Light Microscopy Facility we have successfully used our modules on Leica SP5 and Leica SP8 confocal microscopes. However, be aware that your configuration may differ and things may not work. 
 In particular, we have seen some missing functions on older versions of the Matrix Screener software. Even if some functions are missing it is often possible to find a workaround.
 
-**Software:** A computer running CellProfiler version 2.0.11710. You can download this from the CellProfiler website for your operating system under download/previous versions section [of the download page](http://cellprofiler.org/previousReleases.shtml). Note that the LCC modules are currently not compatible with the newer 2.1.x versions of Cellprofiler. We have tested our modules on Windows and Mac OS X but they should also run on Linux. You can run CellProfiler on the same computer that is also running the Leica software but we prefer using a separate computer.
+**Software:** A computer running CellProfiler version 2.0.11710. You can download this from the CellProfiler website for your operating system under the download/previous versions section [of the download page](http://cellprofiler.org/previousReleases.shtml). Note that the LCC modules are currently not compatible with the newer 2.1.x versions of Cellprofiler. We have tested our modules on Windows and Mac OS X but they should also run on Linux. You can run CellProfiler on the same computer that is also running the Leica software but we recommend using a separate computer.
 
-**Network:** If you do run CellProfiler on a separate computer you need to make sure that it is on the same network as the computer running the Leica software and that there is a shared folder for storing the images that is accessible from both machines.
+**Network:** If you do run CellProfiler on a separate computer you need to make sure that it is on the same network as the computer running the Leica software and that there is a shared folder for storing the images. This shared folder must be accessible from both machines.
 
-**Image Analysis Know-How:** You need a basic familiarity with using CellProfiler for image analysis, in particular you should know how to create a simple pipeline. Don't worry - this is easy and you can find lots of good documentation and tutorial material on the CellProfiler website.
+**Image analysis know-how:** You need some basic familiarity with using CellProfiler for image analysis, in particular you should know how to create a simple pipeline. Don't worry - this is easy and you can find plenty of  documentation on the CellProfiler website.
 
-**Matrix Screener Know-How:** You should have a basic familiarity with Leica Matrix Screener, in particular you should know how to set up a scan pattern and how to set up some basic confocal scan jobs. We will provide many details on how to use Matrix Screener in the remainder this tutorial, but we can't provide the replacement for the missing Matrix Screener manual.
+**Matrix Screener know-how:** You should have a basic familiarity with Leica Matrix Screener, in particular you should know how to set up a scan pattern and how to set up confocal scan/acquisition jobs. We will provide many details on how to use Matrix Screener in the remainder this tutorial, but we can't provide the replacement for the missing Matrix Screener manual.
 
 ### Download and Install
 
-* You can find the latest version of the LCC modules [on github in repository MatrixScreenerCellprofiler](https://github.com/VolkerH/MatrixScreenerCellprofiler). If you know how to use git you can clone the repository, otherwise look for the "Download ZIP" button (at the time of this writing it can be found on the right hand side of the page).
+* You can find the latest version of the LCC modules [on github in repository MatrixScreenerCellprofiler](https://github.com/VolkerH/MatrixScreenerCellprofiler). If you know how to use git you can clone the repository, otherwise look for the "Download ZIP" button (at the time of this writing the download button can be found on the right hand side of the page).
 * copy all the `.py` files from the archive into a folder, e.g. named LCCModules
 * start CellProfiler 2.0.11710
 * in CellProfiler under "Preferences" find the setting "CellProfiler plugins directory" and point it to the folder with your LCC module `.py` files, e.g. "LCCModules" as in the example above.
