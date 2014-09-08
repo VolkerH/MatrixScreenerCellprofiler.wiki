@@ -241,14 +241,14 @@ For an in-depth description of the individual modules, refer to the [Module Over
 * In the `LCConnect` Module, enter the IP address of the CAM server and the path to the shared folder (Media Path in Matrix Screener settings).
 * In the `LCCwaitForImage` module, set [the job number of your prescan job](https://github.com/VolkerH/MatrixScreenerCellprofiler/wiki#figuring-out-the-job-number). 
 Tick the `Flush pending messages` checkbox. Set `Output image name` to a meaningful name of your choice, e.g. "prescan". Leave the other settings at their default values.  
-* In the `IdentifyObjectsManually` mmdule, under input image select the name that you assigned to the image in the `LCCwaitForImage` above, e.g. "prescan". Put in a meaningful name in the `Name the objects to be identified` dialog.
+* In the `IdentifyObjectsManually` module, under `input image`, select the name that you assigned to the image in the `LCCwaitForImage` above, e.g. "prescan". Put in a meaningful name in the `Name the objects to be identified` dialog.
 * In the `LCCImageObject` module, select the object name that you assigned in `IdentifyObjectsManually`. In the `Name of CAM job` field enter the name of the acquisition job or pattern that you want to execute for each object.
 
 ### Starting an experiment
 
-If you followed the steps above, everything should be in place to start the experiment.
+If you followed the steps above, everything should be ready to start the experiment.
 
-1. Start the CellProfiler pipeline by clicking on the `Analyze images` button in the bottom right corner. The `LCConnect` module will set up a connection to the CAM server, this only happens on the first cycle of the pipeline, the network connection will remain open for successive image cycles. 
+1. Start the CellProfiler pipeline by clicking the `Analyze images` button in the bottom right corner. The `LCConnect` module will set up a connection to the CAM server, this only happens on the first cycle of the pipeline, the network connection will remain open for successive image cycles. 
 The `LCCwaitForImage` should now be waiting for notifications about new images from the CAM server. As the module remains in a loop until it receives a notification, the CellProfiler GUI may become unresponsive.
 2. Start the Matrix Screener scan by pressing the play button (right arrow) in the Setup Experiment tab register:
 3. Matrix Screener should now be taking a prescan image (after running a drift compensation if selected) and then show a dialog window "Waiting for a CAM notification". 
