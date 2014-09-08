@@ -104,6 +104,7 @@ In many cases, setting these two options is all that is required. For more compl
 * send the "stopwait" command, 
 * not send the "stopwait" command, or
 * send the "stopwait" command after all images have been analysed (postrun).
+
 Matrix Screener provides a special job called "WaitForCAM" that can be added to a job pattern. This "WaitForCAM" job will halt the matrix scan until notified by a "stopwait" command.  This feature can be used to synchronize the acquisition of the prescan with the image analysis. In other words, with "WaitForCAM" job we can make sure that the low-resolution scan doesn't run faster than CellProfiler can't keep up with. Typically you would choose the option to send the stopwait command. However, if you have several `LCCimageObject` modules in the same pipeline you probably want to send the stopwait command only in the last `LCCimageObject` module of the pipeline. The third option is to support a special use case where the images are processed offline. This use case is currently not documented.
 
 `send startcamjob command:` Sending the startcamjob command will trigger the execution of the jobs in the CAM list. The three different options correspond to the same use cases documented above for the `send StopWaitingForCAM command`.   
