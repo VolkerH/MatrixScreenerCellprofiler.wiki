@@ -47,15 +47,15 @@ In particular, we have seen some missing functions on older versions of the Matr
 
 **Image analysis know-how:** You need some basic familiarity with using CellProfiler for image analysis, in particular you should know how to create a simple pipeline. Don't worry - this is easy and you can find plenty of  documentation on the CellProfiler website.
 
-**Matrix Screener know-how:** You should have a basic familiarity with Leica Matrix Screener, in particular you should know how to set up a scan pattern and how to set up confocal scan/acquisition jobs. We will provide many details on how to use Matrix Screener in the remainder this tutorial, but we can't provide the replacement for the missing Matrix Screener manual.
+**Matrix Screener know-how:** You should have a basic familiarity with Leica Matrix Screener, in particular you should know how to set up a scan pattern and how to set up confocal scan/acquisition jobs. We will provide many details on how to use Matrix Screener in the remainder of this tutorial, but we can't provide the replacement for the missing Matrix Screener manual.
 
 ### Download and Install
 
 * You can find the latest version of the LCC modules [on github in repository MatrixScreenerCellprofiler](https://github.com/VolkerH/MatrixScreenerCellprofiler). If you know how to use git you can clone the repository, otherwise look for the "Download ZIP" button (at the time of this writing the download button can be found on the right hand side of the page).
 * copy all the `.py` files from the archive into a folder, e.g. named LCCModules
 * start CellProfiler 2.0.11710
-* in CellProfiler under "Preferences" find the setting "CellProfiler plugins directory" and point it to the folder with your LCC module `.py` files, e.g. "LCCModules" as in the example above.
-* quit CellProfiler and restart. When you add new modules to a pipeline you should see a new module group `MicroscopeAutomation` in the module palette.
+* in CellProfiler under "File -> Preferences" find the setting "CellProfiler plugins directory" and point it to the folder with your LCC module `.py` files, e.g. "LCCModules" as in the example above.
+* quit CellProfiler and restart. When you add new modules to a pipeline you should see a new module category `MicroscopeAutomation` in the module palette.
 
 ## Module overview
 
@@ -84,9 +84,9 @@ The `LCCwaitForImage` module has the following options:
 
 `Output Image Name:` provide the name with which CellProfiler can identify the image in the downstream pipeline modules.
 
-`Read additional channel:` you can tick this box to reveal options for reading additional input channels.
-
 `Z-Stack handling:` this option allows for reading Z-stacks as projections. The projection is created on the fly and only the projection image is passed to the downstream pipeline while the individual slices are discarded.
+
+`Read additional channel:` you can tick this box to reveal options for reading additional input channels.
 
 **LCCimageObject** The LCCimageObject module sends the coordinates of objects identified with the Cellprofiler pipeline to the microscope and invokes an acquisition job/pattern on the microscope for each of these objects.
 You can add several LCCimageObject module instances to a pipeline, allowing you to invoke separate imaging jobs for different object classes.
@@ -266,7 +266,7 @@ There are two important tools for debugging problems with the `LCC...`-module su
 
 1. LeiCAMTester: This is a windows program that can listen to the communication from the CAM server. If you don't have LeiCAMTester you can also use the telnet program from the command line (should be available on most operating systems). Type `telnet 127.0.0.1 8895` on the command line of your operating system. Replace `127.0.0.1` with the IP address of the computer running the CAM server unless you run `telnet` on the same computer.
 
-2. CellProfiler console output: If you start CellProfiler on Windows, it opens a console (cmd.exe) window in the background. There, you should see diagnostic output and error messages from CellProfiler and its modules. The `LCC...`-Modules are particularly chatty and you should see information about new images, timeouts etc. You don't have to understand all of these but some of these messages may help you to solve problems.
+2. CellProfiler console output: If you start CellProfiler on Windows, it opens a console (cmd.exe) window in the background. There, you should see diagnostic output and error messages from CellProfiler and its modules. The `LCC...`-Modules are particularly chatty and you should see information about new images, timeouts etc. Don't worry if you don't understand all of these messages, but some of them may help you to diagnose problems.
 
 **Common problems**
 
@@ -291,7 +291,7 @@ Once you have segmented your objects, you can use the `MeasureObjectSizeShape` a
 
 In our experience, the majority of application scenarios can be automated following the steps outlined above.
 
-###  Interfacting to ilastik
+###  Interfacing to ilastik
 
 CellProfiler has an interface to the interactive machine learning program [ilastik](http://ilastik.org). Ilastik lets you assign different classes to different regions in your image interactively by drawing on the image. It will then train a classifier that can make predictions about class probabilities for each pixel for new images. You can apply such an ilastik classifier in CellProfiler using the `ClassifyPixels` module. This is often useful for difficult segmentation problems or to discriminate between object classes that differ in the texture while having similar shape and brightness.
 
