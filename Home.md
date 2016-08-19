@@ -69,6 +69,8 @@ Options:
 
 `Path to images:` Set the path of the Matrix Screener export folder here (this will often be a network share). Make sure that you specify the folder path under which this folder is accessible on the machine running CellProfiler.
 
+`Leica /sys value:` New option (not shown in screenshot above) to set the /sys ID used in some matrix screener commands. This was previously hardcoded to be 0, as 0 is the correct ID for the majority of microscopes. However, on some recent microscope installations (SP8 STED) I have noticed that this value needs to be set to 1. So if communication doesn't work reliably, try using a value of one here"
+
 **LCCwaitForImage** This module will await notifications from the Matrix Screener CAM server. When a new image with the specified job number has been captured by the microscope, the module will try to read the image. The path that it looks for the image is relative to the shared folder path in the the LCCconnect module. This module can only be present once in each pipeline.
 ![waitForImage screenshot](https://github.com/VolkerH/MatrixScreenerCellprofiler/blob/master/doc/images/WaitForImageModule.png)
 
