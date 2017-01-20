@@ -51,6 +51,8 @@ In particular, we have seen some missing functions on older versions of the Matr
 
 ### Download and Install
 
+**Make sure that under branches you select the branch _master_ before downloading**
+
 * You can find the latest version of the LCC modules [on github in repository MatrixScreenerCellprofiler](https://github.com/VolkerH/MatrixScreenerCellprofiler). If you know how to use git you can clone the repository, otherwise look for the "Download ZIP" button (at the time of this writing the download button can be found on the right hand side of the page).
 * copy all the `.py` files from the archive into a folder, e.g. named LCCModules
 * start CellProfiler 2.0.11710
